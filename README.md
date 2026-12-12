@@ -1,6 +1,6 @@
 # The Accountable Scout
 
-A Solana new-pool screening agent that screens the firehose with published
+A Solana new-pool screening agent that samples new pools across the age window and screens them with published
 hard safety gates and a published scoring formula, posts the survivors as
 reasoned alerts — and then **grades its own alerts in public**: every alert
 is re-checked at +1h and +24h against grading definitions that were
@@ -25,20 +25,59 @@ judging window.
 
 ## Status
 
-Live. The unattended loop screens Solana new pools, appends every full
-evaluation to the append-only ledger, posts alerts and verdicts to the
-public Telegram channel, and re-checks alerts at +1h/+24h plus a
-deterministic 20% sample of rejects at +24h. The alert threshold is
+Live. A scheduled loop (systemd service, operator-restarted after host
+restarts — not claimed as hands-off 24/7) samples Solana new pools,
+appends every full evaluation as a new line in the ledger (append-only by
+construction in code; not cryptographically immutable, which is why
+verdicts are also posted publicly as they happen), posts alerts and
+verdicts to the public Telegram channel, and re-checks alerts at +1h/+24h
+plus a deterministic 20% sample of rejects at +24h. The alert threshold is
 fixed at **≥ 65** on measured data
 ([THRESHOLD-DECISION-2026-12-05.md](THRESHOLD-DECISION-2026-12-05.md));
 it is not loosened to manufacture alerts.
 
-Snapshot from the ledger at 12 Dec 2026 15:55 UTC (refresh before
-quoting): 286 pools fully evaluated, 285 rejected, 9 passed all 10
-gates and were scored, 1 alert issued and graded **MISS** at +24h.
-Among 53 sampled rejects graded at +24h: **35 RUG-CAUGHT**, 18 FLAT.
+Snapshot from the ledger at 12 Dec 2026 16:13 UTC (refresh before
+quoting). Record units, kept separate: **341 ledger records = 286
+evaluation records (286 unique pool IDs) + 55 re-check events**; 55
+verdict posts and 1 alert post were sent to Telegram. Follow-up
+coverage: **100% of due follow-ups completed (55/55), 0 overdue, 12
+scheduled but not yet due** (pending, counted separately).
+
+Exclusive live-ledger funnel: 286 unique pools fully evaluated →
+277 failed at least one of the 10 gates; 9 passed all 10 gates and
+were scored → 1 scored ≥65 (alert issued, graded **MISS** at +24h) and
+8 scored below 65. Total rejected = 285 (277 gate failures + 8
+below-threshold survivors).
+
+Among 53 sampled rejects graded at +24h: **35 RUG-CAUGHT (66.0%)**,
+18 FLAT. That rate means exactly this: rejects enter the sample by a
+deterministic 20% stable-hash rule (sha256 of the evaluation id, fixed
+before outcomes are known); 35 of the 53 graded met the published
+liquidity-collapse rule (reserve down ≥80% from baseline or below
+$1,000) and 18 did not. It is not an accuracy figure, not proof of
+developer intent to rug, and FLAT is not proof a rejection was correct.
 Raw counts only for alerts — no headline hit rate below 30 graded
 alerts, per GRADING.md.
+
+Cohort note: the 3–5 Dec measurement window (1,462 pools seen, 1,444
+killed by payload pre-gates, 18 fully evaluated) is a separate earlier
+cohort used to set the threshold. It is not added to the cumulative
+live ledger above; do not sum the two funnels.
+
+### Audit cards (worked examples, one per grade)
+
+- **MISS — AU79/SOL**, pool `2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451`:
+  evaluated 2026-12-10T09:45:26Z, passed all 10 gates, score 65/100,
+  baseline reserve $1,725,153.65 → +24h reserve $260,495.62 (checked
+  2026-12-11T10:09:45Z, −84.9%). Rule: reserve down ≥80% = MISS.
+- **RUG-CAUGHT — BUNKER/SOL**, pool `BoLBrsedqPpzo7S9HDUA4cigjfPJsHjeNZzZojgFHeQu`:
+  evaluated 2026-12-09T04:45:51Z, failed G6+G7, baseline reserve
+  $25,879.81 → +24h reserve ~$0.00 (checked 2026-12-10T04:45:54Z).
+  Rule: reserve down ≥80% or below $1,000 = RUG-CAUGHT.
+- **FLAT — QBTC/WBTC**, pool `F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52`:
+  evaluated 2026-12-10T15:44:58Z, failed G7, baseline reserve
+  $18,205.57 → +24h reserve $12,925.39 (checked 2026-12-11T15:45:35Z,
+  −29.0%). Rule not met = FLAT (not proof the rejection was correct).
 
 ## Quickstart
 
@@ -51,7 +90,7 @@ npm test               # unit tests over recorded live payloads — no key neede
 npm run demo           # screen the newest live Solana pool end-to-end
 npm run screen -- <poolAddress>   # screen one pool
 npm run stats          # regenerate data/stats.html from the raw logs
-npm run live           # unattended loop (dry-run unless --live + Telegram env)
+npm run live           # scheduled loop (dry-run unless --live + Telegram env)
 ```
 
 Without a key, the client uses the **keyless public GeckoTerminal API**
@@ -66,7 +105,7 @@ If your network routes through a proxy, run the live commands with
 ## How it screens
 
 1. **Discovery** — new Solana pools sampled across the age window from
-   the Analyst Megafilter feed (keyless `new_pools` firehose otherwise),
+   the Analyst Megafilter feed (keyless `new_pools` feed otherwise),
    then payload pre-gates (age, liquidity, activity) before any
    enrichment calls are spent.
 2. **Hard gates (kill)** — 10 binary safety facts: honeypot, mint/freeze
@@ -81,7 +120,7 @@ If your network routes through a proxy, run the live commands with
    info/social completeness, plus two published modifiers — a
    creation-block distinct-buyer penalty and a bundled-share *variance
    warning* (shown on the alert, never a silent kill).
-4. **Accountability** — every evaluation lands in the append-only ledger
+4. **Accountability** — every evaluation is appended as a new ledger line
    with its gate results, score breakdown and source-payload hashes;
    alerts are re-checked at +1h/+24h and graded HIT / MISS / FLAT by the
    definitions in [GRADING.md](GRADING.md); headline rates are published
@@ -122,6 +161,20 @@ If your network routes through a proxy, run the live commands with
   GeckoTerminal link so any reader can verify the call on-chain.
 - The rug test is measured on Solana pool reserves: reserve down ≥80%
   from the recorded baseline, or below $1,000, at the +24h re-check.
+
+## What was built during the hackathon (from 1 Dec 2026)
+
+Everything in this repository was built inside the 1–15 Dec 2026
+hackathon window; file evidence in-repo: GRADING.md and the core engine
+(`src/client.ts`, `gates.ts`, `scoring.ts`, `screen.ts`, `ledger.ts`,
+`rugcheck.ts`, `types.ts`, `index.ts`) date from 3 Dec; the measurement
+runner (`scripts/survivor-measure.ts`) from 4 Dec; the live loop,
+threshold decision, Telegram delivery, /why + /screen commands and stats
+page (`scripts/live-scout.ts`, `scripts/stats-page.ts`, `src/commands.ts`,
+`src/telegram.ts`, `src/format.ts`, THRESHOLD-DECISION-2026-12-05.md,
+PHASE2-NOTES.md) from 5 Dec; stats definitions were tightened 12 Dec.
+No pre-December codebase is reused; only the method lineage below is
+carried over, reimplemented fresh.
 
 ## Prior work disclosure
 

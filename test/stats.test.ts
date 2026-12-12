@@ -151,8 +151,11 @@ describe("renderStatsPage", () => {
       alertThreshold: 65,
       generatedAt: new Date("2026-12-05T00:00:00Z"),
     });
-    assert.match(html, /Pools screened \(measurement window\)<\/td><td class="n">4/);
-    assert.match(html, /Alerts actually sent to Telegram<\/td><td class="n">1/);
+    assert.match(html, /Ledger records \(evaluation records \+ re-check events\)<\/td><td class="n">2/);
+    assert.match(html, /Unique pool IDs evaluated<\/td><td class="n">1/);
+    assert.match(html, /50.0% \(1\/2 due follow-ups completed\)/);
+    assert.match(html, /Cohort note: the 3–5 Dec measurement window \(4 pools seen,/);
+    assert.match(html, /Alert posts sent to Telegram<\/td><td class="n">1/);
     assert.match(html, /SYN \/ SOL/);
     assert.match(html, /ALERT · score \d+\/100/);
     assert.match(html, /\+24h: HIT/);
@@ -183,7 +186,7 @@ describe("renderStatsPage", () => {
       generatedAt: new Date("2026-12-05T00:00:00Z"),
     });
     assert.match(html, /No alerts yet/);
-    assert.match(html, /Pools screened \(measurement window\)<\/td><td class="n">0/);
+    assert.match(html, /Unique pools fully evaluated \(all 10 gates\)<\/td><td class="n">1/);
     assert.ok(html.includes("EVIL &lt;script&gt;alert(1)&lt;/script&gt; / SOL"));
     assert.doesNotMatch(html, /<script>alert/);
   });
