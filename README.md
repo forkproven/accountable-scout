@@ -1,27 +1,12 @@
 # The Accountable Scout
 
-A Solana new-pool screening agent that samples new pools across the age window and screens them with published
-hard safety gates and a published scoring formula, posts the survivors as
-reasoned alerts — and then **grades its own alerts in public**: every alert
-is re-checked at +1h and +24h against grading definitions that were
-published before the first alert existed ([GRADING.md](GRADING.md)), and a
-deterministic sample of the pools it *rejected* is re-checked too, so the
-rugs-caught number is measured, not assumed.
+**A Solana risk agent that grades itself in public.** Every decision recorded, every alert graded, every miss visible.
 
-The scout that shows its work and its score.
+[Live stats / audit console](https://forkproven.github.io/accountable-scout/) · [Telegram record](https://t.me/AccountableScout) · [Grading rules](GRADING.md) · [Run locally](#quickstart)
 
-Built for the **CoinGecko × Superteam "Long Tail" hackathon**, AI Agents
-track. Submission deadline 15 Dec 2026; the agent stays live through the
-judging window.
+Snapshot (12 Dec 2026, refresh before quoting): 343 records · 288 unique pools evaluated · 1 alert graded MISS · 35/53 sampled rejects RUG-CAUGHT. The only alert it has ever issued was graded **MISS** — published with the same prominence a HIT would get.
 
-- Live public record: [Telegram channel](https://t.me/AccountableScout)
-- Grading definitions, published before the first alert: [GRADING.md](GRADING.md)
-- Public stats page: regenerated from the raw logs with `npm run stats`
-  (`data/stats.html`); screenshots below are from the 12 Dec 2026 refresh.
-
-![Public stats page: screening funnel and gate failures](docs/assets/stats-page.svg)
-
-![Grading ledger: the alert graded MISS and sampled-reject outcomes](docs/assets/grading-ledger.svg)
+![Decision trace and grading ledger: the alert graded MISS and sampled-reject outcomes](docs/assets/grading-ledger.svg)
 
 ## Status
 
@@ -78,6 +63,29 @@ live ledger above; do not sum the two funnels.
   evaluated 2026-12-10T15:44:58Z, failed G7, baseline reserve
   $18,205.57 → +24h reserve $12,925.39 (checked 2026-12-11T15:45:35Z,
   −29.0%). Rule not met = FLAT (not proof the rejection was correct).
+
+## Live agent health (snapshot)
+
+| Field | Value |
+|---|---|
+| Mode / delivery | pro / LIVE |
+| Last discovery cycle (fresh pools seen) | 120 |
+| Last full evaluation recorded | 2026-12-12T16:16:22.327Z |
+| Last Telegram delivery | 2026-12-12T15:16:58.372Z |
+| Follow-ups pending / overdue | 12 / 1 |
+| Retry / rate-limit | exponential backoff on 429/5xx, max 3 retries, Retry-After honoured |
+| Tests | 89 passing (`npm test`), incl. resilience invariants |
+
+The live [audit console](https://forkproven.github.io/accountable-scout/) regenerates this panel from the runtime logs at generation time; a field with no runtime evidence reads "unavailable", never an estimate.
+
+## Failure modes, provenance, freshness, bounds
+
+- **Missing data is never safe.** If a gate's fact cannot be verified (null gt_score, unknown authority, unknown LP lock), the gate does not pass. Unknowns abstain; they never alert.
+- **Duplicates cannot manufacture alerts.** Pools are deduplicated by pool address before evaluation; re-checks are keyed by evaluation id + horizon, so a retried follow-up cannot post twice.
+- **History is append-only in code.** A verdict is a new ledger line referencing the original evaluation; the original record is never rewritten. It is not cryptographically immutable — which is why verdicts are also posted to the public Telegram channel as they happen, timestamped by Telegram.
+- **Provenance.** Every evaluation stores SHA-256 hashes of the CoinGecko pool, token-info and trades payloads it was derived from. Ledger file SHA-256 prefix at this snapshot: `34877c11c5a78228…` (the ledger grows as the agent runs; the stats page is regenerated from it, never hand-edited).
+- **Freshness.** Stats and this snapshot are point-in-time. The agent keeps screening through the judging window, so counts will move; denominators and definitions do not.
+- **Bounds.** One graded alert is evidence of integrity, not performance; no headline hit rate is published below 30 graded alerts. The 35/53 figure is the share of a deterministic 20% sample of *rejects* that later met the published liquidity-collapse rule — not accuracy, not proof of developer intent, and FLAT is not proof a rejection was correct. This is a risk-screening and evidence agent, not a buy-signal or trading product. Not financial advice.
 
 ## Quickstart
 

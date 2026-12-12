@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { loadConfig, loadDotEnv } from "../src/config.js";
 import { Ledger } from "../src/ledger.js";
-import { countDispatches, parseMeasurement, renderStatsPage } from "../src/stats.js";
+import { countDispatches, parseAgentHealth, parseMeasurement, renderStatsPage } from "../src/stats.js";
 
 loadDotEnv();
 const config = loadConfig();
@@ -28,15 +28,29 @@ const outPath = resolve(process.cwd(), process.env.SCOUT_STATS_OUT ?? "./data/st
 
 const funnel = parseMeasurement(readOrEmpty(measurementPath));
 const ledger = new Ledger(config.ledgerPath);
-const dispatches = countDispatches(readOrEmpty(dispatchPath));
+const dispatchText = readOrEmpty(dispatchPath);
+const dispatches = countDispatches(dispatchText);
+const liveLogPath = resolve(process.cwd(), process.env.SCOUT_LIVE_LOG_PATH ?? "./data/live-scout.log");
+const healthBase = parseAgentHealth(readOrEmpty(liveLogPath), dispatchText);
+const now = new Date();
+const evals = ledger.evaluations();
+const recheckKeys = new Set(ledger.rechecks().map((r) => `${r.evaluationId}|${r.horizon}`));
+let pending = 0, overdue = 0;
+for (const rec of evals) for (const sched of rec.rechecks) {
+  if (recheckKeys.has(`${rec.evaluation.id}|${sched.horizon}`)) continue;
+  if (Date.parse(sched.dueAt) <= now.getTime()) overdue++; else pending++;
+}
+const health = { ...healthBase, pending, overdue,
+  lastEvaluationAt: evals.length ? evals.map((r) => r.evaluation.evaluatedAt).sort().at(-1) ?? null : null };
 
 const html = renderStatsPage({
+  health,
   funnel,
   ledgerStats: ledger.stats(),
   ledger,
   dispatches,
   alertThreshold: config.alertThreshold,
-  generatedAt: new Date(),
+  generatedAt: now,
 });
 
 mkdirSync(dirname(outPath), { recursive: true });

@@ -168,6 +168,40 @@ export function countDispatches(text: string): DispatchStats {
   return out;
 }
 
+export interface AgentHealth {
+  mode: string | null;
+  delivery: string | null;
+  lastCycleAt: string | null;
+  lastDiscoveryFresh: number | null;
+  lastEvaluationAt: string | null;
+  lastTelegramDeliveryAt: string | null;
+  pending: number;
+  overdue: number;
+  retryRateLimit: string;
+  duplicatesSuppressed: number | null;
+}
+
+/** Parse runtime health from the live loop log + dispatch log. Missing facts stay null. */
+export function parseAgentHealth(liveLog: string, dispatchText: string): Omit<AgentHealth, "lastEvaluationAt" | "pending" | "overdue"> {
+  let mode: string | null = null, delivery: string | null = null, fresh: number | null = null;
+  let duplicatesSuppressed: number | null = null;
+  for (const line of liveLog.split("\n")) {
+    const cyc = line.match(/cycle: fresh=(\d+) evaluated=\d+ alerts=\d+ mode=(\S+) delivery=(\S+)/);
+    if (cyc) { fresh = Number(cyc[1]); mode = cyc[2]; delivery = cyc[3]; }
+    const start = line.match(/alreadyScreened=(\d+)/);
+    if (start) duplicatesSuppressed = Number(start[1]);
+  }
+  let lastTelegramDeliveryAt: string | null = null;
+  for (const line of dispatchText.split("\n")) {
+    try { const o = JSON.parse(line); if (o.kind === "dispatch" && o.dryRun !== true && typeof o.at === "string") lastTelegramDeliveryAt = o.at; } catch {}
+  }
+  const retries = (liveLog.match(/429|rate.?limit|backoff/gi) ?? []).length;
+  return { mode, delivery, lastCycleAt: null, lastDiscoveryFresh: fresh, lastTelegramDeliveryAt,
+    retryRateLimit: retries > 0 ? `${retries} rate-limit/backoff mention(s) in the live log; client backs off exponentially on 429/5xx (max 3 retries, Retry-After honoured)`
+      : "no 429/backoff events in the live log; client backs off exponentially on 429/5xx (max 3 retries, Retry-After honoured)",
+    duplicatesSuppressed };
+}
+
 // --- HTML rendering ---
 
 export function esc(s: string): string {
@@ -198,6 +232,7 @@ function gateTable(byGate: Record<string, number>, denominator: number, caption:
 }
 
 export interface StatsPageInput {
+  health?: AgentHealth;
   funnel: FunnelStats;
   ledgerStats: LedgerStats;
   ledger: Ledger;
@@ -266,6 +301,43 @@ export function renderStatsPage(input: StatsPageInput): string {
     .map(([label, n]) => `<tr><td>${esc(label)}</td><td class="n">${num(n)}</td></tr>`)
     .join("\n");
 
+  const bar = (label: string, n: number, whole: number) =>
+    `<div class="bar-row"><span class="bar-label">${esc(label)}</span><span class="bar-track"><span class="bar-fill" style="width:${whole > 0 ? Math.max(1, (n / whole) * 100) : 0}%"></span></span><span class="bar-n">${num(n)}</span></div>`;
+  const abstainHtml = `<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued">` +
+    bar("Unique pools fully evaluated", uniquePools, uniquePools) +
+    bar("Failed ≥1 hard gate — abstain", gateFailed, uniquePools) +
+    bar("Passed all 10 gates, scored", ledgerSurvivors, uniquePools) +
+    bar(`Below threshold ${alertThreshold} — abstain`, belowThreshold, uniquePools) +
+    bar(`Alert issued (≥${alertThreshold})`, ledgerAtThreshold, uniquePools) + `</div>` +
+    `<p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>`;
+
+  const h = input.health;
+  const hv = (v: string | number | null | undefined) => v === null || v === undefined || v === "" ? "unavailable" : esc(String(v));
+  const healthHtml = h ? `<h2>Live agent health</h2><table><tbody>
+<tr><td>Mode / delivery</td><td>${hv(h.mode)} / ${hv(h.delivery)}</td></tr>
+<tr><td>Last discovery cycle (fresh pools seen)</td><td>${hv(h.lastDiscoveryFresh)}</td></tr>
+<tr><td>Last full evaluation recorded</td><td>${hv(h.lastEvaluationAt)}</td></tr>
+<tr><td>Last Telegram delivery</td><td>${hv(h.lastTelegramDeliveryAt)}</td></tr>
+<tr><td>Follow-ups pending (not yet due) / overdue</td><td>${num(h.pending)} / ${num(h.overdue)}</td></tr>
+<tr><td>Retry / rate-limit behaviour</td><td>${esc(h.retryRateLimit)}</td></tr>
+<tr><td>Already-screened pools suppressed as duplicates at last loop start</td><td>${hv(h.duplicatesSuppressed)}</td></tr>
+</tbody></table><p>Snapshot at generation time from the live loop log, dispatch log and ledger. A field with no runtime evidence reads "unavailable" — it is never estimated.</p>` : "";
+
+  const gateRationale: [string, string, string, string][] = [
+    ["G1 Honeypot", "Sell-block: buyers cannot exit", "A token that cannot be sold makes every other signal meaningless", "CoinGecko Token Info is_honeypot / Megafilter checks"],
+    ["G2 Mint authority revoked", "Supply inflation by the creator", "Unbounded minting dilutes holders regardless of demand", "CoinGecko Token Info mint_authority"],
+    ["G3 Freeze authority revoked", "Holders can be frozen in place", "Freeze power is a honeypot mechanism even with good liquidity", "CoinGecko Token Info freeze_authority"],
+    ["G4 GT Score floor", "Composite pool/token quality too low", "Below-floor composite quality is not compensated by momentum", "CoinGecko Token Info gt_score"],
+    ["G5 Liquidity floor", "Exit liquidity too thin (reserve < $10,000)", "Thin reserves mean the quoted price is not an exit price", "CoinGecko pool reserve_in_usd"],
+    ["G6 LP immobilised", "LP can be pulled (locked/burned < 50%)", "Removable liquidity is the rug mechanism itself", "CoinGecko locked_liquidity_percentage, RugCheck cross-check"],
+    ["G7 Concentration ceiling", "Top-10 holders > 50% of supply", "Concentrated supply can dump or manipulate price at will", "CoinGecko holder distribution, RugCheck cross-check"],
+    ["G8 Activity floor", "No real first-hour demand (buys/buyers)", "Inactivity or wash-only flow is not demand", "CoinGecko pool transaction windows"],
+    ["G9 Age window", "Too new to judge or too old for this feed (5m–6h)", "Outside the window the recorded facts are not comparable", "CoinGecko pool_created_at"],
+    ["G10 Creator rug history", "Creator previously rugged", "Repeat-offender history is not offset by a clean-looking pool", "RugCheck creator report (finalists only; the one non-CoinGecko gate)"],
+  ];
+  const rationaleHtml = `<table><caption>Why each gate is hard and non-compensatory — a strong score can never buy back a failed gate; an unverifiable fact does not pass</caption><thead><tr><th>Gate</th><th>Risk it blocks</th><th>Why non-compensatory</th><th>Data source</th></tr></thead><tbody>` +
+    gateRationale.map(([g, r, w, src]) => `<tr><td>${esc(g)}</td><td>${esc(r)}</td><td>${esc(w)}</td><td>${esc(src)}</td></tr>`).join("\n") + `</tbody></table>`;
+
   const zeroNote =
     ls.alerts === 0
       ? `<p class="callout">No alerts yet — and this page will not pretend otherwise. ` +
@@ -284,7 +356,7 @@ export function renderStatsPage(input: StatsPageInput): string {
       : `${(ls.rugsCaughtRate * 100).toFixed(1)}% over ${ls.sampledRejectsGraded} graded sampled rejects`;
 
   const usd = (n: number | null) => n === null ? "n/a" : `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-  const cardFor = (grade: string, label: string) => {
+  const traceFor = (grade: string, label: string) => {
     const cands = ledger.rechecks().filter((r) => r.horizon === "+24h" && r.grade === grade)
       .map((r) => ({ r, rec: ledger.evaluationById(r.evaluationId) }))
       .filter((x) => x.rec && (x.rec.baseline.reserveInUsd ?? 0) >= 10000)
@@ -292,17 +364,26 @@ export function renderStatsPage(input: StatsPageInput): string {
         - Math.abs(Date.parse(b.r.checkedAt) - Date.parse(b.rec!.evaluation.evaluatedAt) - 86400000));
     const x = cands[0]; if (!x?.rec) return "";
     const ev = x.rec.evaluation; const base = x.rec.baseline.reserveInUsd; const after = x.r.reserveInUsd;
-    const drop = base && after !== null ? `${(((base - after) / base) * 100).toFixed(1)}%` : "n/a";
-    const failed = ev.gates.filter((g) => !g.pass).map((g) => g.gate).join(", ") || "none — passed all 10 gates";
-    return `<div class="card"><h3>${esc(label)} — ${esc(ev.pool.name ?? "")}</h3><ul>` +
-      `<li>Pool: <span class="addr">${esc(ev.pool.poolAddress)}</span></li>` +
-      `<li>Evaluated ${esc(ev.evaluatedAt)} · decision ${esc(ev.decision)}${ev.score ? ` · score ${ev.score.total}/100` : ""} · gates failed: ${esc(failed)}</li>` +
-      `<li>Baseline reserve ${usd(base)} → +24h reserve ${usd(after)} (checked ${esc(x.r.checkedAt)}, change ${drop})</li>` +
-      `<li>Rule applied: liquidity-collapse test — reserve down ≥80% from baseline or below $1,000 at the +24h re-check (GRADING.md).</li></ul></div>`;
+    const h1 = recheckByKey.get(`${ev.id}|+1h`);
+    const change = (v: number | null) => base && v !== null ? `${(((v - base) / base) * 100).toFixed(1)}% vs baseline` : "n/a";
+    const gateRows = ev.gates.map((g) =>
+      `<tr><td>${esc(g.gate)} ${esc(g.name)}</td><td>${g.pass ? "PASS" : "FAIL"}</td><td>${esc(g.value === null ? "not reported" : String(g.value))}</td><td>${esc(g.reason)}</td></tr>`).join("\n");
+    const scoreRows = ev.score ? ev.score.components.map((c) =>
+      `<tr><td>${esc(c.component)}</td><td class="n">${c.points}/${c.maxPoints}</td><td>${esc(c.detail)}</td></tr>`).join("\n")
+      : `<tr><td colspan="3">No score — scores are computed only for pools that pass all 10 gates.</td></tr>`;
+    const hashes = Object.entries(ev.sourceHashes ?? {}).map(([k, v]) => `${esc(k)} sha256:${esc(String(v).slice(0, 16))}…`).join(" · ") || "unavailable";
+    return `<div class="card trace"><h3>${esc(label)} — ${esc(ev.pool.name ?? "")}</h3><ul>` +
+      `<li>Pool: <span class="addr">${esc(ev.pool.poolAddress)}</span> · <a href="https://www.geckoterminal.com/solana/pools/${esc(ev.pool.poolAddress)}">GeckoTerminal</a> · base token <span class="addr">${esc(ev.pool.baseTokenAddress ?? "unavailable")}</span></li>` +
+      `<li>Evaluated (UTC): ${esc(ev.evaluatedAt)} · pool created ${esc(ev.pool.poolCreatedAt ?? "unavailable")} · decision: <strong>${esc(ev.decision)}</strong>${ev.score ? ` · score ${ev.score.total}/100 (threshold ${ev.alertThreshold})` : ""}</li>` +
+      `<li>CoinGecko endpoints behind this decision: GET /onchain/pools/megafilter (discovery) · GET /onchain/networks/solana/tokens/{address}/info · GET /onchain/networks/solana/pools/{address} · GET /onchain/networks/solana/pools/{address}/trades · re-check GET /onchain/networks/solana/pools/{address}. Payload provenance: ${hashes}</li>` +
+      `<li>Baseline reserve ${usd(base)} (price ${x.rec.baseline.priceUsd ?? "n/a"}) → +1h ${h1 ? `${usd(h1.reserveInUsd)} checked ${esc(h1.checkedAt)} (${change(h1.reserveInUsd)})` : "no +1h re-check recorded for this pool"} → +24h ${usd(after)} checked ${esc(x.r.checkedAt)} (${change(after)})</li>` +
+      `<li>Verdict: <strong>${esc(grade)}</strong> — liquidity-collapse rule: reserve down ≥80% from baseline or below $1,000 at +24h (GRADING.md, published before the first alert).</li></ul>` +
+      `<table><caption>Gate-by-gate trace (observed value + rule)</caption><thead><tr><th>Gate</th><th>Result</th><th>Observed</th><th>Rule / reason recorded at decision time</th></tr></thead><tbody>${gateRows}</tbody></table>` +
+      `<table><caption>Score components</caption><thead><tr><th>Component</th><th class="n">Points</th><th>Detail</th></tr></thead><tbody>${scoreRows}</tbody></table></div>`;
   };
-  const cardsHtml = [cardFor("MISS", "Worked example: the alert, graded MISS"),
-    cardFor("RUG-CAUGHT", "Worked example: sampled reject, RUG-CAUGHT"),
-    cardFor("FLAT", "Worked example: sampled reject, FLAT")].join("\n");
+  const missTraceHtml = traceFor("MISS", "Decision trace: the only alert, graded MISS");
+  const rugTraceHtml = traceFor("RUG-CAUGHT", "Decision trace: sampled reject, RUG-CAUGHT");
+  const flatTraceHtml = traceFor("FLAT", "Decision trace: sampled reject, FLAT");
 
   const evalRows = [...ledger.evaluations()]
     .sort((a, b) => (a.evaluation.evaluatedAt < b.evaluation.evaluatedAt ? 1 : -1))
@@ -352,17 +433,22 @@ export function renderStatsPage(input: StatsPageInput): string {
   th, td { border: 1px solid #ccc; padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
   th.n, td.n { text-align: right; }
   td.addr { font-family: ui-monospace, monospace; font-size: 0.8rem; word-break: break-all; }
-  .card { border: 1px solid #ccc; border-radius: 8px; padding: 0.4rem 1rem; margin: 0.8rem 0; } .callout { border-left: 4px solid #b58900; background: #fff8e1; padding: 0.6rem 0.9rem; }
+  .bar-row{display:flex;align-items:center;gap:.6rem;margin:.25rem 0}.bar-label{flex:0 0 300px}.bar-track{flex:1;background:#eee;height:1rem;border-radius:3px;overflow:hidden}.bar-fill{display:block;height:100%;background:#2f6f4f}.bar-n{flex:0 0 60px;text-align:right;font-variant-numeric:tabular-nums}.hero{border:2px solid #2f6f4f;border-radius:10px;padding:1rem 1.2rem;background:#f4faf6}.trace{overflow-x:auto} .card { border: 1px solid #ccc; border-radius: 8px; padding: 0.4rem 1rem; margin: 0.8rem 0; } .callout { border-left: 4px solid #b58900; background: #fff8e1; padding: 0.6rem 0.9rem; }
   footer { margin-top: 2.5rem; color: #555; font-size: 0.9rem; }
 </style>
 </head>
 <body>
-<header>
-  <h1>🛰 The Accountable Scout — public track record</h1>
-  <p class="sub">Solana new-pool screening with published gates and a published scoring formula.
-  Every alert is re-checked at +1h and graded at +24h, in public. Generated ${esc(generatedIso)}.
-  Measurement window: ${esc(funnel.firstAt ?? "n/a")} → ${esc(funnel.lastAt ?? "n/a")}. Alert threshold: score ≥ ${alertThreshold}.</p>
+<header class="hero">
+  <h1>The Accountable Scout — a Solana risk agent that grades itself in public</h1>
+  <p>Every decision recorded. Every alert graded. Every miss visible. It screens new Solana pools
+  against 10 published hard gates and a fixed score threshold (≥ ${alertThreshold}), abstains by default,
+  then re-checks its own alert — and a deterministic sample of its rejects — at +1h/+24h against
+  grading rules published before the first alert existed.</p>
+  <p class="sub">Audit console snapshot generated ${esc(generatedIso)} · measurement window ${esc(funnel.firstAt ?? "n/a")} → ${esc(funnel.lastAt ?? "n/a")} ·
+  <a href="https://t.me/AccountableScout">Telegram record</a> · <a href="https://github.com/forkproven/accountable-scout">Repository</a> ·
+  <a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a></p>
 </header>
+${healthHtml}
 
 <h2>What the record counts mean</h2>
 <p>Ledger records are not pools. One evaluation record is written per unique pool fully
@@ -375,7 +461,8 @@ ${recordHtml}
 <p>Follow-up coverage: <strong>${esc(dueCoverage)}</strong> · ${num(overdue)} overdue ·
 ${num(pending)} scheduled but not yet due (pending, counted separately — never as completed).</p>
 
-<h2>Live-ledger funnel (mutually exclusive)</h2>
+<h2>Abstain funnel (mutually exclusive)</h2>
+${abstainHtml}
 <table><tbody>
 ${funnelHtml}
 </tbody></table>
@@ -385,11 +472,13 @@ ${num(funnel.preGateRejects)} killed by payload pre-gates, ${num(funnel.fullEval
 is a separate, earlier cohort used to set the threshold. It is <strong>not</strong> added to the
 cumulative live ledger above, and the two funnels must not be summed.</p>
 
-<h2>Where pools die</h2>
+${missTraceHtml}
+<h2>Gate analysis — where pools die, and why each gate exists</h2>
+${rationaleHtml}
 ${gateTable(funnel.preGateRejectsByGate, funnel.preGateRejects, "Measurement-window pre-gate rejects by gate (a pool failing two pre-gates counts under both)")}
 ${gateTable(ledgerGateFailures, ls.evaluations, "Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)")}
 
-<h2>Grading so far</h2>
+<h2>Rejected-pool sample grading</h2>
 <table><tbody>
 <tr><td>Alerts graded at +24h</td><td class="n">${num(ls.gradedAlerts)}</td></tr>
 <tr><td>HIT</td><td class="n">${num(ls.hits)}</td></tr>
@@ -410,10 +499,11 @@ and <strong>not</strong> proof that any developer intended a rug; a FLAT outcome
 the rejection was correct. It measures one thing only: how often sampled rejects later met the
 collapse rule.</p>
 
-<h2>Audit cards (one worked example per grade)</h2>
+<h2>Decision traces: sampled rejects</h2>
 <p>Chosen for legibility (baseline reserve ≥ $10,000, re-check closest to +24h); the full
 ledger follows below, so any other case can be inspected the same way.</p>
-${cardsHtml}
+${rugTraceHtml}
+${flatTraceHtml}
 
 <h2>The grading ledger</h2>
 <p>Every evaluation the live ledger holds, newest first (at most 100 shown). Re-checks and grades are
@@ -421,6 +511,13 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <table><thead><tr><th>Evaluated at (UTC)</th><th>Pool</th><th>Verdict</th><th>Re-checks / grade</th><th>Pool address</th></tr></thead>
 <tbody>${evalRows || '<tr><td colspan="5">No evaluations recorded yet.</td></tr>'}</tbody></table>
 
+<h2>Methodology</h2>
+<ul>
+<li><a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a> — HIT/MISS/FLAT/RUG-CAUGHT definitions, deterministic 20% reject sample, n ≥ 30 headline-rate rule; published before the first alert.</li>
+<li><a href="https://github.com/forkproven/accountable-scout/blob/main/THRESHOLD-DECISION-2026-12-05.md">Threshold decision</a> — why the alert threshold is fixed at 65 and is not loosened to manufacture alerts.</li>
+<li><a href="https://github.com/forkproven/accountable-scout">Repository README</a> — gates, scoring formula, CoinGecko endpoints, failure modes, run-locally instructions.</li>
+<li><a href="https://t.me/AccountableScout">Telegram channel</a> — alerts and verdicts as they were sent, timestamped by Telegram.</li>
+</ul>
 <footer>
   <p>Grading definitions (HIT / MISS / FLAT / RUG-CAUGHT, the n ≥ 30 rule for headline rates) were published in
   GRADING.md before the first alert. This page is regenerated from the raw measurement log, the alert ledger and

@@ -3,7 +3,3 @@ dist/
 .env
 data/*.jsonl
 *.log
-
-# local runtime
-*.service
-install-*.sh

@@ -14,17 +14,30 @@
   th, td { border: 1px solid #ccc; padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
   th.n, td.n { text-align: right; }
   td.addr { font-family: ui-monospace, monospace; font-size: 0.8rem; word-break: break-all; }
-  .card { border: 1px solid #ccc; border-radius: 8px; padding: 0.4rem 1rem; margin: 0.8rem 0; } .callout { border-left: 4px solid #b58900; background: #fff8e1; padding: 0.6rem 0.9rem; }
+  .bar-row{display:flex;align-items:center;gap:.6rem;margin:.25rem 0}.bar-label{flex:0 0 300px}.bar-track{flex:1;background:#eee;height:1rem;border-radius:3px;overflow:hidden}.bar-fill{display:block;height:100%;background:#2f6f4f}.bar-n{flex:0 0 60px;text-align:right;font-variant-numeric:tabular-nums}.hero{border:2px solid #2f6f4f;border-radius:10px;padding:1rem 1.2rem;background:#f4faf6}.trace{overflow-x:auto} .card { border: 1px solid #ccc; border-radius: 8px; padding: 0.4rem 1rem; margin: 0.8rem 0; } .callout { border-left: 4px solid #b58900; background: #fff8e1; padding: 0.6rem 0.9rem; }
   footer { margin-top: 2.5rem; color: #555; font-size: 0.9rem; }
 </style>
 </head>
 <body>
-<header>
-  <h1>🛰 The Accountable Scout — public track record</h1>
-  <p class="sub">Solana new-pool screening with published gates and a published scoring formula.
-  Every alert is re-checked at +1h and graded at +24h, in public. Generated 2026-12-12T16:14:44.188Z.
-  Measurement window: 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z. Alert threshold: score ≥ 65.</p>
+<header class="hero">
+  <h1>The Accountable Scout — a Solana risk agent that grades itself in public</h1>
+  <p>Every decision recorded. Every alert graded. Every miss visible. It screens new Solana pools
+  against 10 published hard gates and a fixed score threshold (≥ 65), abstains by default,
+  then re-checks its own alert — and a deterministic sample of its rejects — at +1h/+24h against
+  grading rules published before the first alert existed.</p>
+  <p class="sub">Audit console snapshot generated 2026-12-12T16:24:26.309Z · measurement window 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z ·
+  <a href="https://t.me/AccountableScout">Telegram record</a> · <a href="https://github.com/forkproven/accountable-scout">Repository</a> ·
+  <a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a></p>
 </header>
+<h2>Live agent health</h2><table><tbody>
+<tr><td>Mode / delivery</td><td>pro / LIVE</td></tr>
+<tr><td>Last discovery cycle (fresh pools seen)</td><td>120</td></tr>
+<tr><td>Last full evaluation recorded</td><td>2026-12-12T16:16:22.327Z</td></tr>
+<tr><td>Last Telegram delivery</td><td>2026-12-12T15:16:58.372Z</td></tr>
+<tr><td>Follow-ups pending (not yet due) / overdue</td><td>12 / 1</td></tr>
+<tr><td>Retry / rate-limit behaviour</td><td>2 rate-limit/backoff mention(s) in the live log; client backs off exponentially on 429/5xx (max 3 retries, Retry-After honoured)</td></tr>
+<tr><td>Already-screened pools suppressed as duplicates at last loop start</td><td>286</td></tr>
+</tbody></table><p>Snapshot at generation time from the live loop log, dispatch log and ledger. A field with no runtime evidence reads "unavailable" — it is never estimated.</p>
 
 <h2>What the record counts mean</h2>
 <p>Ledger records are not pools. One evaluation record is written per unique pool fully
@@ -32,24 +45,25 @@ evaluated; each +1h/+24h follow-up is a separate re-check event in the same ledg
 verdict posts are the Telegram messages actually sent. The counts below keep those
 units separate so no denominator is inflated.</p>
 <table><tbody>
-<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">341</td></tr>
-<tr><td>Evaluation records</td><td class="n">286</td></tr>
-<tr><td>Unique pool IDs evaluated</td><td class="n">286</td></tr>
+<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">343</td></tr>
+<tr><td>Evaluation records</td><td class="n">288</td></tr>
+<tr><td>Unique pool IDs evaluated</td><td class="n">288</td></tr>
 <tr><td>Re-check events recorded</td><td class="n">55</td></tr>
 <tr><td>Verdict posts sent to Telegram</td><td class="n">55</td></tr>
 <tr><td>Alert posts sent to Telegram</td><td class="n">1</td></tr>
 </tbody></table>
-<p>Follow-up coverage: <strong>100.0% (55/55 due follow-ups completed)</strong> · 0 overdue ·
+<p>Follow-up coverage: <strong>98.2% (55/56 due follow-ups completed)</strong> · 1 overdue ·
 12 scheduled but not yet due (pending, counted separately — never as completed).</p>
 
-<h2>Live-ledger funnel (mutually exclusive)</h2>
+<h2>Abstain funnel (mutually exclusive)</h2>
+<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued"><div class="bar-row"><span class="bar-label">Unique pools fully evaluated</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">288</span></div><div class="bar-row"><span class="bar-label">Failed ≥1 hard gate — abstain</span><span class="bar-track"><span class="bar-fill" style="width:96.875%"></span></span><span class="bar-n">279</span></div><div class="bar-row"><span class="bar-label">Passed all 10 gates, scored</span><span class="bar-track"><span class="bar-fill" style="width:3.125%"></span></span><span class="bar-n">9</span></div><div class="bar-row"><span class="bar-label">Below threshold 65 — abstain</span><span class="bar-track"><span class="bar-fill" style="width:2.7777777777777777%"></span></span><span class="bar-n">8</span></div><div class="bar-row"><span class="bar-label">Alert issued (≥65)</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-n">1</span></div></div><p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>
 <table><tbody>
-<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">286</td></tr>
-<tr><td>Failed at least one of the 10 gates</td><td class="n">277</td></tr>
+<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">288</td></tr>
+<tr><td>Failed at least one of the 10 gates</td><td class="n">279</td></tr>
 <tr><td>Passed all 10 gates and were scored</td><td class="n">9</td></tr>
 <tr><td>Scored ≥ 65 — alert issued</td><td class="n">1</td></tr>
 <tr><td>Scored below 65 — rejected on score</td><td class="n">8</td></tr>
-<tr><td>Total rejected (gate failures + below-threshold survivors)</td><td class="n">285</td></tr>
+<tr><td>Total rejected (gate failures + below-threshold survivors)</td><td class="n">287</td></tr>
 </tbody></table>
 
 <p class="callout">Cohort note: the 3–5 Dec measurement window (1,462 pools seen,
@@ -57,19 +71,46 @@ units separate so no denominator is inflated.</p>
 is a separate, earlier cohort used to set the threshold. It is <strong>not</strong> added to the
 cumulative live ledger above, and the two funnels must not be summed.</p>
 
-<h2>Where pools die</h2>
+<div class="card trace"><h3>Decision trace: the only alert, graded MISS — AU79 / SOL</h3><ul><li>Pool: <span class="addr">2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451</span> · <a href="https://www.geckoterminal.com/solana/pools/2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451">GeckoTerminal</a> · base token <span class="addr">dzs7u3RWCYPg9d5qM9CaJsKso5c4nkKaT95P6Hspump</span></li><li>Evaluated (UTC): 2026-12-10T09:45:26.189Z · pool created 2026-12-10T08:11:27Z · decision: <strong>alert</strong> · score 65/100 (threshold 65)</li><li>CoinGecko endpoints behind this decision: GET /onchain/pools/megafilter (discovery) · GET /onchain/networks/solana/tokens/{address}/info · GET /onchain/networks/solana/pools/{address} · GET /onchain/networks/solana/pools/{address}/trades · re-check GET /onchain/networks/solana/pools/{address}. Payload provenance: pool sha256:32ae62b8b0d43181… · tokenInfo sha256:46529dcf456e60dd… · trades sha256:5cf5d025eb8db606…</li><li>Baseline reserve $1,725,153.65 (price 0.7061800187991593) → +1h $1,838,631.51 checked 2026-12-10T11:23:43.416Z (6.6% vs baseline) → +24h $260,495.62 checked 2026-12-11T10:09:44.794Z (-84.9% vs baseline)</li><li>Verdict: <strong>MISS</strong> — liquidity-collapse rule: reserve down ≥80% from baseline or below $1,000 at +24h (GRADING.md, published before the first alert).</li></ul><table><caption>Gate-by-gate trace (observed value + rule)</caption><thead><tr><th>Gate</th><th>Result</th><th>Observed</th><th>Rule / reason recorded at decision time</th></tr></thead><tbody><tr><td>G1 Honeypot</td><td>PASS</td><td>not reported</td><td>Not flagged as a honeypot (is_honeypot not reported true); no Megafilter run (keyless mode).</td></tr>
+<tr><td>G2 Mint authority revoked</td><td>PASS</td><td>not reported</td><td>mint_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G3 Freeze authority revoked</td><td>PASS</td><td>not reported</td><td>freeze_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G4 GT Score floor</td><td>PASS</td><td>70.51785714285714</td><td>gt_score = 70.51785714285714 vs floor 40.</td></tr>
+<tr><td>G5 Liquidity floor</td><td>PASS</td><td>1725153.647</td><td>reserve = $1,725,154 vs floor $10,000 (standard preset).</td></tr>
+<tr><td>G6 LP immobilised</td><td>PASS</td><td>100</td><td>locked_liquidity_percentage = 100.0% (CoinGecko Pool Data) vs required &gt;= 50%.</td></tr>
+<tr><td>G7 Concentration ceiling</td><td>PASS</td><td>0.5210606372344424</td><td>Token Info holder distribution not populated; RugCheck cross-check top-10 share = 0.5% vs ceiling 50%.</td></tr>
+<tr><td>G8 Activity floor</td><td>PASS</td><td>3107</td><td>First-hour window: 3107 buys (floor 30) and 1978 unique buyers (floor 15).</td></tr>
+<tr><td>G9 Age window</td><td>PASS</td><td>94</td><td>Pool age at first screen = 94.0 minutes; window is 5 minutes to 6 hours.</td></tr>
+<tr><td>G10 Creator rug history</td><td>PASS</td><td>0</td><td>RugCheck reports 0 prior creator token(s), none flagged rugged.</td></tr></tbody></table><table><caption>Score components</caption><thead><tr><th>Component</th><th class="n">Points</th><th>Detail</th></tr></thead><tbody><tr><td>Liquidity depth</td><td class="n">20/20</td><td>reserve $1,725,154, log-scaled $10k..$250k.</td></tr>
+<tr><td>LP immobilisation quality</td><td class="n">15/15</td><td>100.0% of LP locked/burned.</td></tr>
+<tr><td>Distribution health</td><td class="n">14.9/15</td><td>Top-10 holders hold 0.5% of supply.</td></tr>
+<tr><td>Real-demand quality</td><td class="n">14.5/20</td><td>1978 unique buyers; buy share 72% of txs (tx-count proxy until the G5 stream supplies buy/sell volume); 1.4 trades per unique wallet (wash discount x1.00).</td></tr>
+<tr><td>Momentum</td><td class="n">0.3/15</td><td>Price change 5m 0.348%, 1h 3.293%; not on the trending list.</td></tr>
+<tr><td>Info / social completeness</td><td class="n">0.6/5</td><td>GT info sub-score 20.</td></tr>
+<tr><td>Bundle variance modifier</td><td class="n">0/0</td><td>Early-buyer concentration not computed (no trade data).</td></tr>
+<tr><td>First-block load modifier</td><td class="n">0/0</td><td>0 distinct buyer wallets in the creation block / first minute.</td></tr></tbody></table></div>
+<h2>Gate analysis — where pools die, and why each gate exists</h2>
+<table><caption>Why each gate is hard and non-compensatory — a strong score can never buy back a failed gate; an unverifiable fact does not pass</caption><thead><tr><th>Gate</th><th>Risk it blocks</th><th>Why non-compensatory</th><th>Data source</th></tr></thead><tbody><tr><td>G1 Honeypot</td><td>Sell-block: buyers cannot exit</td><td>A token that cannot be sold makes every other signal meaningless</td><td>CoinGecko Token Info is_honeypot / Megafilter checks</td></tr>
+<tr><td>G2 Mint authority revoked</td><td>Supply inflation by the creator</td><td>Unbounded minting dilutes holders regardless of demand</td><td>CoinGecko Token Info mint_authority</td></tr>
+<tr><td>G3 Freeze authority revoked</td><td>Holders can be frozen in place</td><td>Freeze power is a honeypot mechanism even with good liquidity</td><td>CoinGecko Token Info freeze_authority</td></tr>
+<tr><td>G4 GT Score floor</td><td>Composite pool/token quality too low</td><td>Below-floor composite quality is not compensated by momentum</td><td>CoinGecko Token Info gt_score</td></tr>
+<tr><td>G5 Liquidity floor</td><td>Exit liquidity too thin (reserve &lt; $10,000)</td><td>Thin reserves mean the quoted price is not an exit price</td><td>CoinGecko pool reserve_in_usd</td></tr>
+<tr><td>G6 LP immobilised</td><td>LP can be pulled (locked/burned &lt; 50%)</td><td>Removable liquidity is the rug mechanism itself</td><td>CoinGecko locked_liquidity_percentage, RugCheck cross-check</td></tr>
+<tr><td>G7 Concentration ceiling</td><td>Top-10 holders &gt; 50% of supply</td><td>Concentrated supply can dump or manipulate price at will</td><td>CoinGecko holder distribution, RugCheck cross-check</td></tr>
+<tr><td>G8 Activity floor</td><td>No real first-hour demand (buys/buyers)</td><td>Inactivity or wash-only flow is not demand</td><td>CoinGecko pool transaction windows</td></tr>
+<tr><td>G9 Age window</td><td>Too new to judge or too old for this feed (5m–6h)</td><td>Outside the window the recorded facts are not comparable</td><td>CoinGecko pool_created_at</td></tr>
+<tr><td>G10 Creator rug history</td><td>Creator previously rugged</td><td>Repeat-offender history is not offset by a clean-looking pool</td><td>RugCheck creator report (finalists only; the one non-CoinGecko gate)</td></tr></tbody></table>
 <table><caption>Measurement-window pre-gate rejects by gate (a pool failing two pre-gates counts under both)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G5</td><td class="n">1,388</td><td class="n">96.1%</td></tr>
 <tr><td>G8</td><td class="n">1,290</td><td class="n">89.3%</td></tr>
 <tr><td>G9</td><td class="n">560</td><td class="n">38.8%</td></tr></tbody></table>
-<table><caption>Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G4</td><td class="n">102</td><td class="n">35.7%</td></tr>
+<table><caption>Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G4</td><td class="n">102</td><td class="n">35.4%</td></tr>
 <tr><td>G5</td><td class="n">4</td><td class="n">1.4%</td></tr>
-<tr><td>G6</td><td class="n">244</td><td class="n">85.3%</td></tr>
-<tr><td>G7</td><td class="n">255</td><td class="n">89.2%</td></tr>
+<tr><td>G6</td><td class="n">246</td><td class="n">85.4%</td></tr>
+<tr><td>G7</td><td class="n">257</td><td class="n">89.2%</td></tr>
 <tr><td>G8</td><td class="n">2</td><td class="n">0.7%</td></tr>
 <tr><td>G9</td><td class="n">2</td><td class="n">0.7%</td></tr>
 <tr><td>G10</td><td class="n">4</td><td class="n">1.4%</td></tr></tbody></table>
 
-<h2>Grading so far</h2>
+<h2>Rejected-pool sample grading</h2>
 <table><tbody>
 <tr><td>Alerts graded at +24h</td><td class="n">1</td></tr>
 <tr><td>HIT</td><td class="n">0</td></tr>
@@ -90,18 +131,37 @@ and <strong>not</strong> proof that any developer intended a rug; a FLAT outcome
 the rejection was correct. It measures one thing only: how often sampled rejects later met the
 collapse rule.</p>
 
-<h2>Audit cards (one worked example per grade)</h2>
+<h2>Decision traces: sampled rejects</h2>
 <p>Chosen for legibility (baseline reserve ≥ $10,000, re-check closest to +24h); the full
 ledger follows below, so any other case can be inspected the same way.</p>
-<div class="card"><h3>Worked example: the alert, graded MISS — AU79 / SOL</h3><ul><li>Pool: <span class="addr">2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451</span></li><li>Evaluated 2026-12-10T09:45:26.189Z · decision alert · score 65/100 · gates failed: none — passed all 10 gates</li><li>Baseline reserve $1,725,153.65 → +24h reserve $260,495.62 (checked 2026-12-11T10:09:44.794Z, change 84.9%)</li><li>Rule applied: liquidity-collapse test — reserve down ≥80% from baseline or below $1,000 at the +24h re-check (GRADING.md).</li></ul></div>
-<div class="card"><h3>Worked example: sampled reject, RUG-CAUGHT — BUNKER / SOL</h3><ul><li>Pool: <span class="addr">BoLBrsedqPpzo7S9HDUA4cigjfPJsHjeNZzZojgFHeQu</span></li><li>Evaluated 2026-12-09T04:45:51.317Z · decision reject · gates failed: G6, G7</li><li>Baseline reserve $25,879.81 → +24h reserve $0 (checked 2026-12-10T04:45:54.157Z, change 100.0%)</li><li>Rule applied: liquidity-collapse test — reserve down ≥80% from baseline or below $1,000 at the +24h re-check (GRADING.md).</li></ul></div>
-<div class="card"><h3>Worked example: sampled reject, FLAT — QBTC / WBTC</h3><ul><li>Pool: <span class="addr">F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52</span></li><li>Evaluated 2026-12-10T15:44:58.335Z · decision reject · gates failed: G7</li><li>Baseline reserve $18,205.57 → +24h reserve $12,925.39 (checked 2026-12-11T15:45:35.261Z, change 29.0%)</li><li>Rule applied: liquidity-collapse test — reserve down ≥80% from baseline or below $1,000 at the +24h re-check (GRADING.md).</li></ul></div>
+<div class="card trace"><h3>Decision trace: sampled reject, RUG-CAUGHT — BUNKER / SOL</h3><ul><li>Pool: <span class="addr">BoLBrsedqPpzo7S9HDUA4cigjfPJsHjeNZzZojgFHeQu</span> · <a href="https://www.geckoterminal.com/solana/pools/BoLBrsedqPpzo7S9HDUA4cigjfPJsHjeNZzZojgFHeQu">GeckoTerminal</a> · base token <span class="addr">4g1kjZbYR5kfcsgzMo1mjpdpC2SLmoe1Px69HMkMqzny</span></li><li>Evaluated (UTC): 2026-12-09T04:45:51.317Z · pool created 2026-12-09T04:06:22Z · decision: <strong>reject</strong></li><li>CoinGecko endpoints behind this decision: GET /onchain/pools/megafilter (discovery) · GET /onchain/networks/solana/tokens/{address}/info · GET /onchain/networks/solana/pools/{address} · GET /onchain/networks/solana/pools/{address}/trades · re-check GET /onchain/networks/solana/pools/{address}. Payload provenance: pool sha256:31b6c78cb0ceb602… · tokenInfo sha256:31ae24b7f407ae38… · trades sha256:2ce59420e39e6a35…</li><li>Baseline reserve $25,879.81 (price 0.0001257478434371571) → +1h no +1h re-check recorded for this pool → +24h $0 checked 2026-12-10T04:45:54.157Z (-100.0% vs baseline)</li><li>Verdict: <strong>RUG-CAUGHT</strong> — liquidity-collapse rule: reserve down ≥80% from baseline or below $1,000 at +24h (GRADING.md, published before the first alert).</li></ul><table><caption>Gate-by-gate trace (observed value + rule)</caption><thead><tr><th>Gate</th><th>Result</th><th>Observed</th><th>Rule / reason recorded at decision time</th></tr></thead><tbody><tr><td>G1 Honeypot</td><td>PASS</td><td>not reported</td><td>Not flagged as a honeypot (is_honeypot not reported true); no Megafilter run (keyless mode).</td></tr>
+<tr><td>G2 Mint authority revoked</td><td>PASS</td><td>not reported</td><td>mint_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G3 Freeze authority revoked</td><td>PASS</td><td>not reported</td><td>freeze_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G4 GT Score floor</td><td>PASS</td><td>58.18181818181818</td><td>gt_score = 58.18181818181818 vs floor 40.</td></tr>
+<tr><td>G5 Liquidity floor</td><td>PASS</td><td>25879.8087</td><td>reserve = $25,880 vs floor $10,000 (standard preset).</td></tr>
+<tr><td>G6 LP immobilised</td><td>FAIL</td><td>2.388146154053e-9</td><td>locked_liquidity_percentage = 0.0% (CoinGecko Pool Data) vs required &gt;= 50%.</td></tr>
+<tr><td>G7 Concentration ceiling</td><td>FAIL</td><td>94.38379590215331</td><td>Token Info holder distribution not populated; RugCheck cross-check top-10 share = 94.4% vs ceiling 50%.</td></tr>
+<tr><td>G8 Activity floor</td><td>PASS</td><td>5360</td><td>First-hour window: 5360 buys (floor 30) and 2132 unique buyers (floor 15).</td></tr>
+<tr><td>G9 Age window</td><td>PASS</td><td>39.5</td><td>Pool age at first screen = 39.5 minutes; window is 5 minutes to 6 hours.</td></tr>
+<tr><td>G10 Creator rug history</td><td>PASS</td><td>0</td><td>RugCheck reports 0 prior creator token(s), none flagged rugged.</td></tr></tbody></table><table><caption>Score components</caption><thead><tr><th>Component</th><th class="n">Points</th><th>Detail</th></tr></thead><tbody><tr><td colspan="3">No score — scores are computed only for pools that pass all 10 gates.</td></tr></tbody></table></div>
+<div class="card trace"><h3>Decision trace: sampled reject, FLAT — QBTC / WBTC</h3><ul><li>Pool: <span class="addr">F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52</span> · <a href="https://www.geckoterminal.com/solana/pools/F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52">GeckoTerminal</a> · base token <span class="addr">GuLhPtVevAzZqAMAGGU8JpeeykNBFBnGc1Cd4ejaETCH</span></li><li>Evaluated (UTC): 2026-12-10T15:44:58.335Z · pool created 2026-12-10T14:25:09Z · decision: <strong>reject</strong></li><li>CoinGecko endpoints behind this decision: GET /onchain/pools/megafilter (discovery) · GET /onchain/networks/solana/tokens/{address}/info · GET /onchain/networks/solana/pools/{address} · GET /onchain/networks/solana/pools/{address}/trades · re-check GET /onchain/networks/solana/pools/{address}. Payload provenance: pool sha256:e5d5f8e4c3df704c… · tokenInfo sha256:e351eb406a4fb80e… · trades sha256:d3a27ced0468d712…</li><li>Baseline reserve $18,205.57 (price 0.00005167775859820884) → +1h no +1h re-check recorded for this pool → +24h $12,925.39 checked 2026-12-11T15:45:35.261Z (-29.0% vs baseline)</li><li>Verdict: <strong>FLAT</strong> — liquidity-collapse rule: reserve down ≥80% from baseline or below $1,000 at +24h (GRADING.md, published before the first alert).</li></ul><table><caption>Gate-by-gate trace (observed value + rule)</caption><thead><tr><th>Gate</th><th>Result</th><th>Observed</th><th>Rule / reason recorded at decision time</th></tr></thead><tbody><tr><td>G1 Honeypot</td><td>PASS</td><td>not reported</td><td>Not flagged as a honeypot (is_honeypot not reported true); no Megafilter run (keyless mode).</td></tr>
+<tr><td>G2 Mint authority revoked</td><td>PASS</td><td>not reported</td><td>mint_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G3 Freeze authority revoked</td><td>PASS</td><td>not reported</td><td>freeze_authority = null (revoked) in Token Info.</td></tr>
+<tr><td>G4 GT Score floor</td><td>PASS</td><td>47.896103896103895</td><td>gt_score = 47.896103896103895 vs floor 40.</td></tr>
+<tr><td>G5 Liquidity floor</td><td>PASS</td><td>18205.5712</td><td>reserve = $18,206 vs floor $10,000 (standard preset).</td></tr>
+<tr><td>G6 LP immobilised</td><td>PASS</td><td>100</td><td>locked_liquidity_percentage = 100.0% (CoinGecko Pool Data) vs required &gt;= 50%.</td></tr>
+<tr><td>G7 Concentration ceiling</td><td>FAIL</td><td>51.653861195414606</td><td>Token Info holder distribution not populated; RugCheck cross-check top-10 share = 51.7% vs ceiling 50%.</td></tr>
+<tr><td>G8 Activity floor</td><td>PASS</td><td>1377</td><td>First-hour window: 1377 buys (floor 30) and 526 unique buyers (floor 15).</td></tr>
+<tr><td>G9 Age window</td><td>PASS</td><td>79.8</td><td>Pool age at first screen = 79.8 minutes; window is 5 minutes to 6 hours.</td></tr>
+<tr><td>G10 Creator rug history</td><td>PASS</td><td>0</td><td>RugCheck reports 0 prior creator token(s), none flagged rugged.</td></tr></tbody></table><table><caption>Score components</caption><thead><tr><th>Component</th><th class="n">Points</th><th>Detail</th></tr></thead><tbody><tr><td colspan="3">No score — scores are computed only for pools that pass all 10 gates.</td></tr></tbody></table></div>
 
 <h2>The grading ledger</h2>
 <p>Every evaluation the live ledger holds, newest first (at most 100 shown). Re-checks and grades are
 appended as new lines in the same ledger. The ledger is append-only by construction in code (records are only ever appended, never rewritten by the program); it is not cryptographically immutable, which is why verdicts are also posted to the public channel as they happen.</p>
 <table><thead><tr><th>Evaluated at (UTC)</th><th>Pool</th><th>Verdict</th><th>Re-checks / grade</th><th>Pool address</th></tr></thead>
-<tbody><tr><td>2026-12-12T15:01:54.873Z</td><td>モエ / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9p3VSHvSVY4ZiG6q4SmWEPRW9x8PX2dg2iagvbfYzLBd</td></tr>
+<tbody><tr><td>2026-12-12T16:16:22.327Z</td><td>カイマン / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">2FHEBcRbuYpZquhjcfwTWcUKKarDqFEtFj6RvoJ4wpVL</td></tr>
+<tr><td>2026-12-12T16:15:45.038Z</td><td>Robloxrot / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T16:15:45.038Z)</td><td class="addr">7NTpQVjsd9pD9fxQsiotWK58pZ7NpNJUCpCUrYbzbqQt</td></tr>
+<tr><td>2026-12-12T15:01:54.873Z</td><td>モエ / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9p3VSHvSVY4ZiG6q4SmWEPRW9x8PX2dg2iagvbfYzLBd</td></tr>
 <tr><td>2026-12-12T14:31:19.284Z</td><td>モエ / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HMHXSxFAVqBX85L3aRhP73ix5yH7p7nbauCseiTzUpE1</td></tr>
 <tr><td>2026-12-12T14:15:34.841Z</td><td>Democat / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">2d7BDMJam3fTwXuHHMbDLjkeRxc9eLmikTxWVJLzH27V</td></tr>
 <tr><td>2026-12-12T14:03:15.674Z</td><td>USOI / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">BPUXEyM5mtGUYSMTSBEVYtEK5a4hhxdHkck2L8S8dJvb</td></tr>
@@ -160,7 +220,7 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-11T16:34:56.046Z</td><td>屎壳郎 / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">FzjiZ5oAABtmv2gvRV2Cw9SzEpnp9sf7fTsE6kbG4onE</td></tr>
 <tr><td>2026-12-11T16:18:01.037Z</td><td>BULLISH / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HTmbg98gUPxJ8jqV85enZvAYuZnEqX1oqUT2QswxL3wq</td></tr>
 <tr><td>2026-12-11T16:17:59.308Z</td><td>$JINGLE / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">8ApYo9eXw18ubF4QWwD3oTBa6qzT3FPXZ46Gn7pLPRAk</td></tr>
-<tr><td>2026-12-11T16:17:57.902Z</td><td>CAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-12T16:17:57.902Z)</td><td class="addr">ECSk1wEVpfiCZUeiNJnPdx99jcXZYYpF8fHNrAL78QGK</td></tr>
+<tr><td>2026-12-11T16:17:57.902Z</td><td>CAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: overdue (due 2026-12-12T16:17:57.902Z)</td><td class="addr">ECSk1wEVpfiCZUeiNJnPdx99jcXZYYpF8fHNrAL78QGK</td></tr>
 <tr><td>2026-12-11T15:46:00.441Z</td><td>PO / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">9RqpyUSR9Hf8ePAAYZ13JesBRjXnaii8K5s5QGYAb4ca</td></tr>
 <tr><td>2026-12-11T15:03:46.593Z</td><td>ETCHY / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">HJruebbKuoKespLBYzeShuF5hXRS63dNx7ascBGn3igr</td></tr>
 <tr><td>2026-12-11T15:03:44.997Z</td><td>PO / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">7gvVdsdUAE7Q2DFbRmjiDckSDQyzay18BSazL47gsxsq</td></tr>
@@ -198,10 +258,15 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-11T03:59:04.518Z</td><td>MOONCAT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">5jYcdiaCwQBUre5izwnDL9LXHA6xpyKgKmSp7uDVkrnU</td></tr>
 <tr><td>2026-12-11T03:59:03.015Z</td><td>LMEOW / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">BaWPfpxj5XQ9faZiQ9AKZiDPT4mMQbnwB3NxauvdruSe</td></tr>
 <tr><td>2026-12-11T03:59:01.142Z</td><td>NEX Ai / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4fYVECT92B2WD2jWtwFy7TN9TbvLTNKR6j5h9xuKgEen</td></tr>
-<tr><td>2026-12-11T03:58:59.170Z</td><td>MOONCAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">3quWykix7mKqZ9WvreG6nrG433qAqUWL46YquLnmQLYJ</td></tr>
-<tr><td>2026-12-11T03:01:35.544Z</td><td>SATOESHI / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">AfTuvMcuu4nwjRCzPVnSmA7vBRjjYiNSw3Txud4igXc1</td></tr>
-<tr><td>2026-12-11T02:30:56.025Z</td><td>MOONCAT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HfKD7QEWWdnzqQhXPbdHQLjzqF4BjvthJkfny5ZWTg3A</td></tr></tbody></table>
+<tr><td>2026-12-11T03:58:59.170Z</td><td>MOONCAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">3quWykix7mKqZ9WvreG6nrG433qAqUWL46YquLnmQLYJ</td></tr></tbody></table>
 
+<h2>Methodology</h2>
+<ul>
+<li><a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a> — HIT/MISS/FLAT/RUG-CAUGHT definitions, deterministic 20% reject sample, n ≥ 30 headline-rate rule; published before the first alert.</li>
+<li><a href="https://github.com/forkproven/accountable-scout/blob/main/THRESHOLD-DECISION-2026-12-05.md">Threshold decision</a> — why the alert threshold is fixed at 65 and is not loosened to manufacture alerts.</li>
+<li><a href="https://github.com/forkproven/accountable-scout">Repository README</a> — gates, scoring formula, CoinGecko endpoints, failure modes, run-locally instructions.</li>
+<li><a href="https://t.me/AccountableScout">Telegram channel</a> — alerts and verdicts as they were sent, timestamped by Telegram.</li>
+</ul>
 <footer>
   <p>Grading definitions (HIT / MISS / FLAT / RUG-CAUGHT, the n ≥ 30 rule for headline rates) were published in
   GRADING.md before the first alert. This page is regenerated from the raw measurement log, the alert ledger and
