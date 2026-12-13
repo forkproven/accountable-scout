@@ -1,10 +1,12 @@
 # The Accountable Scout
 
-**A Solana risk agent that grades itself in public.** Every decision recorded, every alert graded, every miss visible.
+**Problem:** new Solana pools arrive faster than anyone can check them, and alert bots ask for trust without publishing outcomes.
+
+**A Solana risk agent that grades itself in public.** Screen → Explain → Alert → Re-check → Grade. Every decision recorded, every alert graded, every miss visible.
 
 [Live stats / audit console](https://forkproven.github.io/accountable-scout/) · [Telegram record](https://t.me/AccountableScout) · [Grading rules](GRADING.md) · [Run locally](#quickstart)
 
-Snapshot (13 Dec 2026, refresh before quoting): 404 records · 341 unique pools evaluated · 1 alert graded MISS · 40/60 sampled rejects met the liquidity-collapse rule (RUG-CAUGHT; deterministic sample, not accuracy). The only alert it has ever issued was graded **MISS** — published with the same prominence a HIT would get.
+Snapshot (13 Dec 2026, refresh before quoting): 409 records · 344 unique pools evaluated · 1 alert graded MISS (n=1) · 42/62 sampled rejects met the liquidity-collapse rule (RUG-CAUGHT; deterministic sample, not accuracy). The only alert it has ever issued was graded **MISS** — published with the same prominence a HIT would get.
 
 ![Decision trace and grading ledger: the alert graded MISS and sampled-reject outcomes](docs/assets/grading-ledger.svg)
 
@@ -23,17 +25,17 @@ it is not loosened to manufacture alerts.
 
 Snapshot from the live ledger at 13 Dec 2026 (refresh before quoting;
 separate from the 3–5 Dec measurement cohort below). Record units, kept
-separate: **404 ledger records = 342 evaluation records (341 unique pool
+separate: **409 ledger records = 345 evaluation records (344 unique pool
 IDs + 1 repeat evaluation of an already-counted pool, excluded from the
-funnel) + 62 re-check events**.
+funnel) + 64 re-check events**.
 
 Exclusive live-ledger funnel (deduplicated per unique pool, earliest
-evaluation wins): 341 unique pools fully evaluated → 328 failed at least
+evaluation wins): 344 unique pools fully evaluated → 331 failed at least
 one of the 10 gates; 13 passed all 10 gates and were scored → 1 scored
 ≥65 (alert issued, graded **MISS** at +24h) and 12 scored below 65.
-Total rejected unique pools = 340 (328 + 12); funnel rows sum to 341.
+Total rejected unique pools = 343 (331 + 12); funnel rows sum to 344.
 
-Among 60 sampled rejects graded at +24h: **40 met the liquidity-collapse rule (RUG-CAUGHT, 66.7%)**, 20 FLAT. That share means exactly this: rejects enter the sample by a deterministic 20% stable-hash rule (sha256 of the evaluation id, fixed before outcomes are known); 40 of the 60 graded met the published
+Among 62 sampled rejects graded at +24h: **42 met the liquidity-collapse rule (RUG-CAUGHT, 67.7%)**, 20 FLAT. That share means exactly this: rejects enter the sample by a deterministic 20% stable-hash rule (sha256 of the evaluation id, fixed before outcomes are known); 42 of the 62 graded met the published
 liquidity-collapse rule (reserve down ≥80% from baseline or below
 $1,000) and 20 did not. It is not an accuracy figure, not proof of
 developer intent to rug, and FLAT is not proof a rejection was correct.
@@ -44,14 +46,6 @@ Cohort note: the 3–5 Dec measurement window (1,462 pools seen, 1,444
 killed by payload pre-gates, 18 fully evaluated) is a separate earlier
 cohort used to set the threshold. It is not added to the cumulative
 live ledger above; do not sum the two funnels.
-
-Demo-video note: the video shows a historical snapshot from 13 Dec
-2026 02:18 UTC (324 unique pools; 37/55 sampled rejects) — the latest
-public ledger stats above may differ. In the recorded Greencat run, G1
-(honeypot) still shows the old fail-open PASS; current code fails
-closed as UNVERIFIED when honeypot status is not verified. The
-RUG CAUGHT label in the video and channel means the predefined
-liquidity-collapse rule was hit, not proof of malicious intent.
 
 ### Audit cards (worked examples, one per grade)
 
@@ -74,9 +68,9 @@ liquidity-collapse rule was hit, not proof of malicious intent.
 |---|---|
 | Mode / delivery | pro / LIVE |
 | Last discovery cycle (fresh pools seen) | 120 |
-| Last full evaluation recorded | 2026-12-12T16:16:22.327Z |
+| Last full evaluation recorded | 2026-12-13T08:47:13.099Z |
 | Last Telegram delivery | 2026-12-12T15:16:58.372Z |
-| Follow-ups pending / overdue | 12 / 1 |
+| Follow-ups pending / overdue | 15 / 0 |
 | Retry / rate-limit | exponential backoff on 429/5xx, max 3 retries, Retry-After honoured |
 | Tests | 89 passing (`npm test`), incl. resilience invariants |
 
@@ -87,9 +81,9 @@ The live [audit console](https://forkproven.github.io/accountable-scout/) regene
 - **Missing data is never safe.** If a gate's fact cannot be verified (null gt_score, unknown authority, unknown LP lock), the gate does not pass. Unknowns abstain; they never alert.
 - **Duplicates cannot manufacture alerts.** Pools are deduplicated by pool address before evaluation; re-checks are keyed by evaluation id + horizon, so a retried follow-up cannot post twice.
 - **History is append-only in code.** A verdict is a new ledger line referencing the original evaluation; the original record is never rewritten. It is not cryptographically immutable — which is why verdicts are also posted to the public Telegram channel as they happen, timestamped by Telegram.
-- **Provenance.** Every evaluation stores SHA-256 hashes of the CoinGecko pool, token-info and trades payloads it was derived from. Ledger file SHA-256 prefix at this snapshot: `34877c11c5a78228…` (the ledger grows as the agent runs; the stats page is regenerated from it, never hand-edited).
+- **Provenance.** Every evaluation stores SHA-256 hashes of the CoinGecko pool, token-info and trades payloads it was derived from. Ledger file SHA-256 prefix at this snapshot: `433d33fe08e6c764…` (the ledger grows as the agent runs; the stats page is regenerated from it, never hand-edited).
 - **Freshness.** Stats and this snapshot are point-in-time. The agent keeps screening through the judging window, so counts will move; denominators and definitions do not.
-- **Bounds.** One graded alert is evidence of integrity, not performance; no headline hit rate is published below 30 graded alerts. The 35/53 figure is the share of a deterministic 20% sample of *rejects* that later met the published liquidity-collapse rule — not accuracy, not proof of developer intent, and FLAT is not proof a rejection was correct. This is a risk-screening and evidence agent, not a buy-signal or trading product. Not financial advice.
+- **Bounds.** One graded alert is evidence of integrity, not performance; no headline hit rate is published below 30 graded alerts. The 42/62 figure is the share of a deterministic 20% sample of *rejects* that later met the published liquidity-collapse rule — not accuracy, not proof of developer intent, and FLAT is not proof a rejection was correct. This is a risk-screening and evidence agent, not a buy-signal or trading product. Not financial advice.
 
 ## Quickstart
 

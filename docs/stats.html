@@ -25,16 +25,16 @@
   against 10 published hard gates and a fixed score threshold (≥ 65), abstains by default,
   then re-checks its own alert — and a deterministic sample of its rejects — at +1h/+24h against
   grading rules published before the first alert existed.</p>
-  <p class="sub">Live-ledger snapshot generated 2026-12-13T08:26:34.768Z · separate 3–5 Dec measurement cohort window 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z ·
+  <p class="sub">Live-ledger snapshot generated 2026-12-13T08:57:01.200Z · separate 3–5 Dec measurement cohort window 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z ·
   <a href="https://t.me/AccountableScout">Telegram record</a> · <a href="https://github.com/forkproven/accountable-scout">Repository</a> ·
   <a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a></p>
 </header>
 <h2>Live agent health</h2><table><tbody>
 <tr><td>Mode / delivery</td><td>pro / LIVE</td></tr>
-<tr><td>Last discovery cycle (fresh pools seen)</td><td>120</td></tr>
-<tr><td>Last full evaluation recorded</td><td>2026-12-13T08:16:37.283Z</td></tr>
-<tr><td>Last Telegram delivery</td><td>2026-12-13T07:44:07.155Z</td></tr>
-<tr><td>Follow-ups pending (not yet due) / overdue</td><td>17 / 0</td></tr>
+<tr><td>Last discovery cycle (fresh pools seen)</td><td>101</td></tr>
+<tr><td>Last full evaluation recorded</td><td>2026-12-13T08:47:13.099Z</td></tr>
+<tr><td>Last Telegram delivery</td><td>2026-12-13T08:46:57.588Z</td></tr>
+<tr><td>Follow-ups pending (not yet due) / overdue</td><td>15 / 0</td></tr>
 <tr><td>Retry / rate-limit behaviour</td><td>2 rate-limit/backoff mention(s) in the live log; client backs off exponentially on 429/5xx (max 3 retries, Retry-After honoured)</td></tr>
 <tr><td>Already-screened pools suppressed as duplicates at last loop start</td><td>339</td></tr>
 </tbody></table><p>Snapshot at generation time from the live loop log, dispatch log and ledger. A field with no runtime evidence reads "unavailable" — it is never estimated.</p>
@@ -44,26 +44,26 @@
 verdict posts are the Telegram messages actually sent. The counts below keep those
 units separate so no denominator is inflated.</p>
 <table><tbody>
-<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">404</td></tr>
-<tr><td>Evaluation records</td><td class="n">342</td></tr>
-<tr><td>Unique pool IDs evaluated</td><td class="n">341</td></tr>
+<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">409</td></tr>
+<tr><td>Evaluation records</td><td class="n">345</td></tr>
+<tr><td>Unique pool IDs evaluated</td><td class="n">344</td></tr>
 <tr><td>Repeat evaluation records of an already-counted pool (excluded from funnel)</td><td class="n">1</td></tr>
-<tr><td>Re-check events recorded</td><td class="n">62</td></tr>
-<tr><td>Verdict posts sent to Telegram</td><td class="n">62</td></tr>
+<tr><td>Re-check events recorded</td><td class="n">64</td></tr>
+<tr><td>Verdict posts sent to Telegram</td><td class="n">64</td></tr>
 <tr><td>Alert posts sent to Telegram</td><td class="n">1</td></tr>
 </tbody></table>
-<p>Follow-up coverage: <strong>100.0% (62/62 due follow-ups completed)</strong> · 0 overdue ·
-17 scheduled but not yet due (pending, counted separately — never as completed).</p>
+<p>Follow-up coverage: <strong>100.0% (64/64 due follow-ups completed)</strong> · 0 overdue ·
+15 scheduled but not yet due (pending, counted separately — never as completed).</p>
 
 <h2>Abstain funnel (mutually exclusive)</h2>
-<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued"><div class="bar-row"><span class="bar-label">Unique pools fully evaluated</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">341</span></div><div class="bar-row"><span class="bar-label">Failed ≥1 hard gate — abstain</span><span class="bar-track"><span class="bar-fill" style="width:96.18768328445748%"></span></span><span class="bar-n">328</span></div><div class="bar-row"><span class="bar-label">Passed all 10 gates, scored</span><span class="bar-track"><span class="bar-fill" style="width:3.812316715542522%"></span></span><span class="bar-n">13</span></div><div class="bar-row"><span class="bar-label">Below threshold 65 — abstain</span><span class="bar-track"><span class="bar-fill" style="width:3.519061583577713%"></span></span><span class="bar-n">12</span></div><div class="bar-row"><span class="bar-label">Alert issued (≥65)</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-n">1</span></div></div><p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>
+<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued"><div class="bar-row"><span class="bar-label">Unique pools fully evaluated</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">344</span></div><div class="bar-row"><span class="bar-label">Failed ≥1 hard gate — abstain</span><span class="bar-track"><span class="bar-fill" style="width:96.22093023255815%"></span></span><span class="bar-n">331</span></div><div class="bar-row"><span class="bar-label">Passed all 10 gates, scored</span><span class="bar-track"><span class="bar-fill" style="width:3.77906976744186%"></span></span><span class="bar-n">13</span></div><div class="bar-row"><span class="bar-label">Below threshold 65 — abstain</span><span class="bar-track"><span class="bar-fill" style="width:3.488372093023256%"></span></span><span class="bar-n">12</span></div><div class="bar-row"><span class="bar-label">Alert issued (≥65)</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-n">1</span></div></div><p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>
 <table><tbody>
-<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">341</td></tr>
-<tr><td>Failed at least one of the 10 gates</td><td class="n">328</td></tr>
+<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">344</td></tr>
+<tr><td>Failed at least one of the 10 gates</td><td class="n">331</td></tr>
 <tr><td>Passed all 10 gates and were scored</td><td class="n">13</td></tr>
 <tr><td>Scored ≥ 65 — alert issued</td><td class="n">1</td></tr>
 <tr><td>Scored below 65 — rejected on score</td><td class="n">12</td></tr>
-<tr><td>Total rejected unique pools (gate failures + below-threshold survivors)</td><td class="n">340</td></tr>
+<tr><td>Total rejected unique pools (gate failures + below-threshold survivors)</td><td class="n">343</td></tr>
 </tbody></table>
 
 <p class="callout">Cohort note: the 3–5 Dec measurement window (1,462 pools seen,
@@ -103,10 +103,10 @@ cumulative live ledger above, and the two funnels must not be summed.</p>
 <tr><td>G8</td><td class="n">1,290</td><td class="n">89.3%</td></tr>
 <tr><td>G9</td><td class="n">560</td><td class="n">38.8%</td></tr></tbody></table>
 <table><caption>Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G2</td><td class="n">2</td><td class="n">0.6%</td></tr>
-<tr><td>G4</td><td class="n">128</td><td class="n">37.5%</td></tr>
+<tr><td>G4</td><td class="n">130</td><td class="n">37.8%</td></tr>
 <tr><td>G5</td><td class="n">5</td><td class="n">1.5%</td></tr>
-<tr><td>G6</td><td class="n">286</td><td class="n">83.9%</td></tr>
-<tr><td>G7</td><td class="n">296</td><td class="n">86.8%</td></tr>
+<tr><td>G6</td><td class="n">289</td><td class="n">84.0%</td></tr>
+<tr><td>G7</td><td class="n">299</td><td class="n">86.9%</td></tr>
 <tr><td>G8</td><td class="n">2</td><td class="n">0.6%</td></tr>
 <tr><td>G9</td><td class="n">2</td><td class="n">0.6%</td></tr>
 <tr><td>G10</td><td class="n">4</td><td class="n">1.2%</td></tr></tbody></table>
@@ -118,10 +118,10 @@ cumulative live ledger above, and the two funnels must not be summed.</p>
 <tr><td>MISS</td><td class="n">1</td></tr>
 <tr><td>FLAT</td><td class="n">0</td></tr>
 <tr><td>Hit rate</td><td>withheld until 30 alerts are graded (GRADING.md) — 1 graded so far</td></tr>
-<tr><td>Sampled rejects graded at +24h</td><td class="n">60</td></tr>
-<tr><td>Liquidity-collapse rule hits (RUG-CAUGHT) among sampled rejects</td><td class="n">40</td></tr>
+<tr><td>Sampled rejects graded at +24h</td><td class="n">62</td></tr>
+<tr><td>Liquidity-collapse rule hits (RUG-CAUGHT) among sampled rejects</td><td class="n">42</td></tr>
 <tr><td>FLAT among sampled rejects</td><td class="n">20</td></tr>
-<tr><td>Liquidity-collapse rule-hit share (not accuracy)</td><td>66.7% over 60 graded sampled rejects</td></tr>
+<tr><td>Liquidity-collapse rule-hit share (not accuracy)</td><td>67.7% over 62 graded sampled rejects</td></tr>
 </tbody></table>
 <p>What that rate means, exactly: rejected pools enter the re-check sample by a deterministic
 20% stable-hash rule (sha256 of the evaluation id — fixed before outcomes are known, so the
@@ -160,7 +160,10 @@ ledger follows below, so any other case can be inspected the same way.</p>
 <p>Every evaluation the live ledger holds, newest first (at most 100 shown). Re-checks and grades are
 appended as new lines in the same ledger. The ledger is append-only by construction in code (records are only ever appended, never rewritten by the program); it is not cryptographically immutable, which is why verdicts are also posted to the public channel as they happen.</p>
 <table><thead><tr><th>Evaluated at (UTC)</th><th>Pool</th><th>Verdict</th><th>Re-checks / grade</th><th>Pool address</th></tr></thead>
-<tbody><tr><td>2026-12-13T08:16:37.283Z</td><td>ZETA / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9s5gqnRxMsUL3U9bVAn9wwTMWpHjtumRMCjcuh5A6CQ</td></tr>
+<tbody><tr><td>2026-12-13T08:47:13.099Z</td><td>PEAK / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">DhXSPCDCGN9gztd5ALNuVDddmyukchp3KW73gCjEFjtV</td></tr>
+<tr><td>2026-12-13T08:47:11.272Z</td><td>Moe / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">95rg8q7m8GgRAgSjJQq25SJdT1bqo36n2ESRFPb1xT6x</td></tr>
+<tr><td>2026-12-13T08:31:53.206Z</td><td>Democat / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4qGpWjTBsBN5hQXioTGEyHYWjw9amX4MQbQFrE6fMd57</td></tr>
+<tr><td>2026-12-13T08:16:37.283Z</td><td>ZETA / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9s5gqnRxMsUL3U9bVAn9wwTMWpHjtumRMCjcuh5A6CQ</td></tr>
 <tr><td>2026-12-13T08:01:19.165Z</td><td>xQc / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4Phwhunret9mYTvfUtQM178BXCXDaL5bZVKrLBaST5gV</td></tr>
 <tr><td>2026-12-13T07:19:50.079Z</td><td>Bojak / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">ETiXczH7Sk9yPsAQZdAaNfbxwQFUf5iHzU3DwYYAs76B</td></tr>
 <tr><td>2026-12-13T07:04:32.664Z</td><td>QBTC / SOL</td><td>REJECTED · failed G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T07:04:32.664Z)</td><td class="addr">7rsB55ZYvTCGcLSD6EHUc57EoKdDVqPJH7wR7BGRRqp7</td></tr>
@@ -229,8 +232,8 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-12T11:24:57.699Z</td><td>Wow / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T11:24:57.699Z)</td><td class="addr">4kmBf5qC2gK4agDDdBtpcjskYHJE8N3UCrNXzPPpzUog</td></tr>
 <tr><td>2026-12-12T11:09:39.270Z</td><td>MERKLE / SOL</td><td>REJECTED · failed G4, G6</td><td>no re-checks scheduled</td><td class="addr">ENiX8mmkmab9ge2xnCw5wswmgTJ6M4YNN1San5vBDEyo</td></tr>
 <tr><td>2026-12-12T10:54:22.720Z</td><td>QRL / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">3rPkVBDgPBceVQYbQRCF4gsizDCi3mHjd6NBfBrvzTqp</td></tr>
-<tr><td>2026-12-12T08:31:58.940Z</td><td>CATOSHI / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T08:31:58.940Z)</td><td class="addr">CzZBRpLVKuLPGXx6pQkZN5qLCmrBicCt7PZbaFyqai8G</td></tr>
-<tr><td>2026-12-12T08:31:57.078Z</td><td>hacked / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T08:31:57.078Z)</td><td class="addr">FTwLA95AkQ4yDDzN4XeG9gdEn69CrBjdURfvSzxLHuAp</td></tr>
+<tr><td>2026-12-12T08:31:58.940Z</td><td>CATOSHI / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">CzZBRpLVKuLPGXx6pQkZN5qLCmrBicCt7PZbaFyqai8G</td></tr>
+<tr><td>2026-12-12T08:31:57.078Z</td><td>hacked / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">FTwLA95AkQ4yDDzN4XeG9gdEn69CrBjdURfvSzxLHuAp</td></tr>
 <tr><td>2026-12-12T07:52:18.941Z</td><td>BEAT / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">FwdC5b1NQ6LdRg9ZPwMtkAr2xNWTbGbo58WNGox42q7D</td></tr>
 <tr><td>2026-12-12T07:36:57.218Z</td><td>UOF / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">3eX85nqxSdv4jDH2gU5vdtW8zvZNmD2DVt95fwSjBLHb</td></tr>
 <tr><td>2026-12-12T07:36:18.342Z</td><td>XMAS PEPE / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">26sBiUQosXhHhk9HWDHiLZcVuw5JN6gpPAZNazdtGyZp</td></tr>
@@ -256,10 +259,7 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-12T00:18:31.013Z</td><td>CHIP LOCK / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">2VF43skg8LU9sGbQtPvqq7EUoPDKrSfRDiJ59PYABSxf</td></tr>
 <tr><td>2026-12-12T00:01:40.612Z</td><td>CATE / SOL</td><td>REJECTED · failed G4, G6</td><td>no re-checks scheduled</td><td class="addr">9zRWEzMryLDEzmJqXLJDFrhBDJtVoWGs1T9kQLnSQDGb</td></tr>
 <tr><td>2026-12-12T00:01:38.897Z</td><td>CALYPSO / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">JCLCbqtNTU4D9LcVJurfXoHK6yR8uSiAzMNnPYEo7ant</td></tr>
-<tr><td>2026-12-11T23:46:21.851Z</td><td>OFFSWITCH / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">C1L2bQNyDPHhRefNyfuFA19Q2BCxTYUZX3ADFcMjtaQh</td></tr>
-<tr><td>2026-12-11T22:45:20.243Z</td><td>Tuktak / SOL</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">4LQUaxnWKgAjxtsjVvUYWrkDr5TicarT3ZQ842QaTqc5</td></tr>
-<tr><td>2026-12-11T22:14:43.858Z</td><td>AI / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">G47ZtZabwMiizT4VR9phRco1EVvTdKM4mzTDuBpiK518</td></tr>
-<tr><td>2026-12-11T21:44:08.350Z</td><td>CIH😊 / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">JBQtjHuPi5wepJX18SWTkN7bfoJLEQoLwvX9SRRmzVgH</td></tr></tbody></table>
+<tr><td>2026-12-11T23:46:21.851Z</td><td>OFFSWITCH / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">C1L2bQNyDPHhRefNyfuFA19Q2BCxTYUZX3ADFcMjtaQh</td></tr></tbody></table>
 
 <h2>Methodology</h2>
 <ul>
