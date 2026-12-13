@@ -37,8 +37,10 @@ describe("gates on the real RESCUE recording", () => {
     assert.equal(byGate(results, "G2").pass, true);
     assert.equal(byGate(results, "G3").pass, true);
   });
-  it("G1 passes: honeypot not reported true", () => {
-    assert.equal(byGate(results, "G1").pass, true);
+  it("G1 fails closed UNVERIFIED: honeypot unreported and no Megafilter run", () => {
+    const g1 = byGate(results, "G1");
+    assert.equal(g1.pass, false);
+    assert.match(g1.reason, /UNVERIFIED/);
   });
   it("G5 passes: reserve far above the $10k floor", () => {
     assert.equal(byGate(results, "G5").pass, true);

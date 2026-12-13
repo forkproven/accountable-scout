@@ -253,13 +253,22 @@ export function renderStatsPage(input: StatsPageInput): string {
   );
 
   const ledgerEvals = ledger.evaluations();
-  const ledgerSurvivors = ledgerEvals.filter((r) => r.evaluation.gatesPassed).length;
-  const ledgerScored = ledgerEvals.filter((r) => r.evaluation.score !== null).length;
-  const ledgerAtThreshold = ledgerEvals.filter(
+  // Funnel is per unique pool: a repeat /screen of the same pool writes a
+  // second evaluation record, which must not inflate funnel numerators
+  // past the unique-pool denominator. Earliest evaluation per pool wins.
+  const byPool = new Map<string, (typeof ledgerEvals)[number]>();
+  for (const rec of [...ledgerEvals].sort((a,b)=>a.evaluation.evaluatedAt.localeCompare(b.evaluation.evaluatedAt))) {
+    if (!byPool.has(rec.evaluation.pool.poolAddress)) byPool.set(rec.evaluation.pool.poolAddress, rec);
+  }
+  const uniqueEvals = [...byPool.values()];
+  const duplicateEvalRecords = ledgerEvals.length - uniqueEvals.length;
+  const ledgerSurvivors = uniqueEvals.filter((r) => r.evaluation.gatesPassed).length;
+  const ledgerScored = uniqueEvals.filter((r) => r.evaluation.score !== null).length;
+  const ledgerAtThreshold = uniqueEvals.filter(
     (r) => (r.evaluation.score?.total ?? -1) >= alertThreshold,
   ).length;
   const ledgerGateFailures: Record<string, number> = {};
-  for (const rec of ledgerEvals) {
+  for (const rec of uniqueEvals) {
     for (const gate of rec.evaluation.gates) {
       if (!gate.pass) ledgerGateFailures[gate.gate] = (ledgerGateFailures[gate.gate] ?? 0) + 1;
     }
@@ -268,7 +277,7 @@ export function renderStatsPage(input: StatsPageInput): string {
   const recheckEvents = ledger.rechecks().length;
   const totalRecords = ls.evaluations + recheckEvents;
   const uniquePools = new Set(ledgerEvals.map((r) => r.evaluation.pool.poolAddress)).size;
-  const gateFailed = ledgerEvals.filter((r) => !r.evaluation.gatesPassed).length;
+  const gateFailed = uniqueEvals.filter((r) => !r.evaluation.gatesPassed).length;
   const belowThreshold = ledgerScored - ledgerAtThreshold;
   const nowMs = input.generatedAt.getTime();
   let dueDone = 0, dueTotal = 0, pending = 0, overdue = 0;
@@ -284,6 +293,7 @@ export function renderStatsPage(input: StatsPageInput): string {
     ["Ledger records (evaluation records + re-check events)", totalRecords],
     ["Evaluation records", ls.evaluations],
     ["Unique pool IDs evaluated", uniquePools],
+    ["Repeat evaluation records of an already-counted pool (excluded from funnel)", duplicateEvalRecords],
     ["Re-check events recorded", recheckEvents],
     ["Verdict posts sent to Telegram", dispatches.verdictsSent],
     ["Alert posts sent to Telegram", dispatches.alertsSent],
@@ -295,7 +305,7 @@ export function renderStatsPage(input: StatsPageInput): string {
     ["Passed all 10 gates and were scored", ledgerSurvivors],
     [`Scored ≥ ${alertThreshold} — alert issued`, ledgerAtThreshold],
     [`Scored below ${alertThreshold} — rejected on score`, belowThreshold],
-    ["Total rejected (gate failures + below-threshold survivors)", ls.rejects],
+    ["Total rejected unique pools (gate failures + below-threshold survivors)", gateFailed + belowThreshold],
   ];
   const funnelHtml = funnelRows
     .map(([label, n]) => `<tr><td>${esc(label)}</td><td class="n">${num(n)}</td></tr>`)
@@ -444,15 +454,14 @@ export function renderStatsPage(input: StatsPageInput): string {
   against 10 published hard gates and a fixed score threshold (≥ ${alertThreshold}), abstains by default,
   then re-checks its own alert — and a deterministic sample of its rejects — at +1h/+24h against
   grading rules published before the first alert existed.</p>
-  <p class="sub">Audit console snapshot generated ${esc(generatedIso)} · measurement window ${esc(funnel.firstAt ?? "n/a")} → ${esc(funnel.lastAt ?? "n/a")} ·
+  <p class="sub">Live-ledger snapshot generated ${esc(generatedIso)} · separate 3–5 Dec measurement cohort window ${esc(funnel.firstAt ?? "n/a")} → ${esc(funnel.lastAt ?? "n/a")} ·
   <a href="https://t.me/AccountableScout">Telegram record</a> · <a href="https://github.com/forkproven/accountable-scout">Repository</a> ·
   <a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a></p>
 </header>
 ${healthHtml}
 
 <h2>What the record counts mean</h2>
-<p>Ledger records are not pools. One evaluation record is written per unique pool fully
-evaluated; each +1h/+24h follow-up is a separate re-check event in the same ledger;
+<p>Ledger records are not pools. Evaluation records can repeat a pool (e.g. an on-demand /screen); the funnel below deduplicates to the earliest evaluation per unique pool, so its rows sum to the unique-pool total. each +1h/+24h follow-up is a separate re-check event in the same ledger;
 verdict posts are the Telegram messages actually sent. The counts below keep those
 units separate so no denominator is inflated.</p>
 <table><tbody>
@@ -476,7 +485,7 @@ ${missTraceHtml}
 <h2>Gate analysis — where pools die, and why each gate exists</h2>
 ${rationaleHtml}
 ${gateTable(funnel.preGateRejectsByGate, funnel.preGateRejects, "Measurement-window pre-gate rejects by gate (a pool failing two pre-gates counts under both)")}
-${gateTable(ledgerGateFailures, ls.evaluations, "Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)")}
+${gateTable(ledgerGateFailures, uniquePools, "Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)")}
 
 <h2>Rejected-pool sample grading</h2>
 <table><tbody>
@@ -486,9 +495,9 @@ ${gateTable(ledgerGateFailures, ls.evaluations, "Live-ledger full-evaluation fai
 <tr><td>FLAT</td><td class="n">${num(ls.flats)}</td></tr>
 <tr><td>Hit rate</td><td>${esc(hitRate)}</td></tr>
 <tr><td>Sampled rejects graded at +24h</td><td class="n">${num(ls.sampledRejectsGraded)}</td></tr>
-<tr><td>RUG-CAUGHT among sampled rejects</td><td class="n">${num(ls.rugsCaught)}</td></tr>
+<tr><td>Liquidity-collapse rule hits (RUG-CAUGHT) among sampled rejects</td><td class="n">${num(ls.rugsCaught)}</td></tr>
 <tr><td>FLAT among sampled rejects</td><td class="n">${num(ls.sampledRejectsGraded - ls.rugsCaught)}</td></tr>
-<tr><td>Rugs-caught rate</td><td>${esc(rugsRate)}</td></tr>
+<tr><td>Liquidity-collapse rule-hit share (not accuracy)</td><td>${esc(rugsRate)}</td></tr>
 </tbody></table>
 <p>What that rate means, exactly: rejected pools enter the re-check sample by a deterministic
 20% stable-hash rule (sha256 of the evaluation id — fixed before outcomes are known, so the

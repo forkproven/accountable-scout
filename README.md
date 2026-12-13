@@ -4,7 +4,7 @@
 
 [Live stats / audit console](https://forkproven.github.io/accountable-scout/) · [Telegram record](https://t.me/AccountableScout) · [Grading rules](GRADING.md) · [Run locally](#quickstart)
 
-Snapshot (12 Dec 2026, refresh before quoting): 343 records · 288 unique pools evaluated · 1 alert graded MISS · 35/53 sampled rejects RUG-CAUGHT. The only alert it has ever issued was graded **MISS** — published with the same prominence a HIT would get.
+Snapshot (13 Dec 2026, refresh before quoting): 404 records · 341 unique pools evaluated · 1 alert graded MISS · 40/60 sampled rejects met the liquidity-collapse rule (RUG-CAUGHT; deterministic sample, not accuracy). The only alert it has ever issued was graded **MISS** — published with the same prominence a HIT would get.
 
 ![Decision trace and grading ledger: the alert graded MISS and sampled-reject outcomes](docs/assets/grading-ledger.svg)
 
@@ -21,25 +21,21 @@ fixed at **≥ 65** on measured data
 ([THRESHOLD-DECISION-2026-12-05.md](THRESHOLD-DECISION-2026-12-05.md));
 it is not loosened to manufacture alerts.
 
-Snapshot from the ledger at 12 Dec 2026 16:13 UTC (refresh before
-quoting). Record units, kept separate: **341 ledger records = 286
-evaluation records (286 unique pool IDs) + 55 re-check events**; 55
-verdict posts and 1 alert post were sent to Telegram. Follow-up
-coverage: **100% of due follow-ups completed (55/55), 0 overdue, 12
-scheduled but not yet due** (pending, counted separately).
+Snapshot from the live ledger at 13 Dec 2026 (refresh before quoting;
+separate from the 3–5 Dec measurement cohort below). Record units, kept
+separate: **404 ledger records = 342 evaluation records (341 unique pool
+IDs + 1 repeat evaluation of an already-counted pool, excluded from the
+funnel) + 62 re-check events**.
 
-Exclusive live-ledger funnel: 286 unique pools fully evaluated →
-277 failed at least one of the 10 gates; 9 passed all 10 gates and
-were scored → 1 scored ≥65 (alert issued, graded **MISS** at +24h) and
-8 scored below 65. Total rejected = 285 (277 gate failures + 8
-below-threshold survivors).
+Exclusive live-ledger funnel (deduplicated per unique pool, earliest
+evaluation wins): 341 unique pools fully evaluated → 328 failed at least
+one of the 10 gates; 13 passed all 10 gates and were scored → 1 scored
+≥65 (alert issued, graded **MISS** at +24h) and 12 scored below 65.
+Total rejected unique pools = 340 (328 + 12); funnel rows sum to 341.
 
-Among 53 sampled rejects graded at +24h: **35 RUG-CAUGHT (66.0%)**,
-18 FLAT. That rate means exactly this: rejects enter the sample by a
-deterministic 20% stable-hash rule (sha256 of the evaluation id, fixed
-before outcomes are known); 35 of the 53 graded met the published
+Among 60 sampled rejects graded at +24h: **40 met the liquidity-collapse rule (RUG-CAUGHT, 66.7%)**, 20 FLAT. That share means exactly this: rejects enter the sample by a deterministic 20% stable-hash rule (sha256 of the evaluation id, fixed before outcomes are known); 40 of the 60 graded met the published
 liquidity-collapse rule (reserve down ≥80% from baseline or below
-$1,000) and 18 did not. It is not an accuracy figure, not proof of
+$1,000) and 20 did not. It is not an accuracy figure, not proof of
 developer intent to rug, and FLAT is not proof a rejection was correct.
 Raw counts only for alerts — no headline hit rate below 30 graded
 alerts, per GRADING.md.

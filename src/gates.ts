@@ -19,7 +19,7 @@ export interface GateContext {
   now: Date;
 }
 
-const pct = (n: number) => `${n.toFixed(1)}%`;
+const pct = (n: number) => n > 0 && n < 0.05 ? "<0.1% (measured, not missing)" : `${n.toFixed(1)}%`;
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export function gateG1Honeypot(ctx: GateContext): GateResult {
@@ -31,12 +31,13 @@ export function gateG1Honeypot(ctx: GateContext): GateResult {
   if (mega === false) {
     return { gate: "G1", name: "Honeypot", pass: false, value: hp, reason: "Megafilter checks=no_honeypot excluded this pool server-side." };
   }
-  const via = mega === true ? "Megafilter no_honeypot check passed" : "no Megafilter run (keyless mode)";
+  if (hp !== false && mega !== true) {
+    return { gate: "G1", name: "Honeypot", pass: false, value: hp, reason: "UNVERIFIED: is_honeypot not reported false and no Megafilter no_honeypot check ran — unknown never passes." };
+  }
+  const via = mega === true ? "Megafilter no_honeypot check passed" : "Token Info is_honeypot = false (no Megafilter run)";
   return {
     gate: "G1", name: "Honeypot", pass: true, value: hp,
-    reason: hp === false
-      ? `Not a honeypot: Token Info is_honeypot = false; ${via}.`
-      : `Not flagged as a honeypot (is_honeypot not reported true); ${via}.`,
+    reason: `Not a honeypot: ${via}.`,
   };
 }
 
@@ -107,7 +108,7 @@ export function gateG6LpLocked(ctx: GateContext): GateResult {
   }
   return {
     gate: "G6", name: "LP immobilised", pass: false, value: null,
-    reason: "Locked-liquidity share unknown (CoinGecko field null, RugCheck cross-check unavailable) — demoted per spec, never silently passed.",
+    reason: "UNKNOWN: locked-liquidity share missing (CoinGecko field null, RugCheck cross-check unavailable) — shown as UNKNOWN, never as 0%, and never silently passed.",
   };
 }
 
