@@ -45,6 +45,14 @@ killed by payload pre-gates, 18 fully evaluated) is a separate earlier
 cohort used to set the threshold. It is not added to the cumulative
 live ledger above; do not sum the two funnels.
 
+Demo-video note: the video shows a historical snapshot from 13 Dec
+2026 02:18 UTC (324 unique pools; 37/55 sampled rejects) — the latest
+public ledger stats above may differ. In the recorded Greencat run, G1
+(honeypot) still shows the old fail-open PASS; current code fails
+closed as UNVERIFIED when honeypot status is not verified. The
+RUG CAUGHT label in the video and channel means the predefined
+liquidity-collapse rule was hit, not proof of malicious intent.
+
 ### Audit cards (worked examples, one per grade)
 
 - **MISS — AU79/SOL**, pool `2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451`:
