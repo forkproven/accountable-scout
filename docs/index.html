@@ -25,18 +25,18 @@
   against 10 published hard gates and a fixed score threshold (≥ 65), abstains by default,
   then re-checks its own alert — and a deterministic sample of its rejects — at +1h/+24h against
   grading rules published before the first alert existed.</p>
-  <p class="sub">Live-ledger snapshot generated 2026-12-13T08:57:01.200Z · separate 3–5 Dec measurement cohort window 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z ·
+  <p class="sub">Live-ledger snapshot generated 2026-12-14T04:34:37.578Z · separate 3–5 Dec measurement cohort window 2026-12-03T19:22:25.784Z → 2026-12-05T03:15:33.070Z ·
   <a href="https://t.me/AccountableScout">Telegram record</a> · <a href="https://github.com/forkproven/accountable-scout">Repository</a> ·
   <a href="https://github.com/forkproven/accountable-scout/blob/main/GRADING.md">GRADING.md</a></p>
 </header>
 <h2>Live agent health</h2><table><tbody>
 <tr><td>Mode / delivery</td><td>pro / LIVE</td></tr>
-<tr><td>Last discovery cycle (fresh pools seen)</td><td>101</td></tr>
-<tr><td>Last full evaluation recorded</td><td>2026-12-13T08:47:13.099Z</td></tr>
-<tr><td>Last Telegram delivery</td><td>2026-12-13T08:46:57.588Z</td></tr>
-<tr><td>Follow-ups pending (not yet due) / overdue</td><td>15 / 0</td></tr>
+<tr><td>Last discovery cycle (fresh pools seen)</td><td>120</td></tr>
+<tr><td>Last full evaluation recorded</td><td>2026-12-14T04:32:11.081Z</td></tr>
+<tr><td>Last Telegram delivery</td><td>2026-12-14T02:31:20.448Z</td></tr>
+<tr><td>Follow-ups pending (not yet due) / overdue</td><td>17 / 0</td></tr>
 <tr><td>Retry / rate-limit behaviour</td><td>2 rate-limit/backoff mention(s) in the live log; client backs off exponentially on 429/5xx (max 3 retries, Retry-After honoured)</td></tr>
-<tr><td>Already-screened pools suppressed as duplicates at last loop start</td><td>339</td></tr>
+<tr><td>Already-screened pools suppressed as duplicates at last loop start</td><td>393</td></tr>
 </tbody></table><p>Snapshot at generation time from the live loop log, dispatch log and ledger. A field with no runtime evidence reads "unavailable" — it is never estimated.</p>
 
 <h2>What the record counts mean</h2>
@@ -44,26 +44,26 @@
 verdict posts are the Telegram messages actually sent. The counts below keep those
 units separate so no denominator is inflated.</p>
 <table><tbody>
-<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">409</td></tr>
-<tr><td>Evaluation records</td><td class="n">345</td></tr>
-<tr><td>Unique pool IDs evaluated</td><td class="n">344</td></tr>
+<tr><td>Ledger records (evaluation records + re-check events)</td><td class="n">477</td></tr>
+<tr><td>Evaluation records</td><td class="n">401</td></tr>
+<tr><td>Unique pool IDs evaluated</td><td class="n">400</td></tr>
 <tr><td>Repeat evaluation records of an already-counted pool (excluded from funnel)</td><td class="n">1</td></tr>
-<tr><td>Re-check events recorded</td><td class="n">64</td></tr>
-<tr><td>Verdict posts sent to Telegram</td><td class="n">64</td></tr>
+<tr><td>Re-check events recorded</td><td class="n">76</td></tr>
+<tr><td>Verdict posts sent to Telegram</td><td class="n">76</td></tr>
 <tr><td>Alert posts sent to Telegram</td><td class="n">1</td></tr>
 </tbody></table>
-<p>Follow-up coverage: <strong>100.0% (64/64 due follow-ups completed)</strong> · 0 overdue ·
-15 scheduled but not yet due (pending, counted separately — never as completed).</p>
+<p>Follow-up coverage: <strong>100.0% (76/76 due follow-ups completed)</strong> · 0 overdue ·
+17 scheduled but not yet due (pending, counted separately — never as completed).</p>
 
 <h2>Abstain funnel (mutually exclusive)</h2>
-<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued"><div class="bar-row"><span class="bar-label">Unique pools fully evaluated</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">344</span></div><div class="bar-row"><span class="bar-label">Failed ≥1 hard gate — abstain</span><span class="bar-track"><span class="bar-fill" style="width:96.22093023255815%"></span></span><span class="bar-n">331</span></div><div class="bar-row"><span class="bar-label">Passed all 10 gates, scored</span><span class="bar-track"><span class="bar-fill" style="width:3.77906976744186%"></span></span><span class="bar-n">13</span></div><div class="bar-row"><span class="bar-label">Below threshold 65 — abstain</span><span class="bar-track"><span class="bar-fill" style="width:3.488372093023256%"></span></span><span class="bar-n">12</span></div><div class="bar-row"><span class="bar-label">Alert issued (≥65)</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-n">1</span></div></div><p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>
+<div class="funnel-visual" role="img" aria-label="Abstain funnel: most pools are rejected, one alert issued"><div class="bar-row"><span class="bar-label">Unique pools fully evaluated</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">400</span></div><div class="bar-row"><span class="bar-label">Failed ≥1 hard gate — abstain</span><span class="bar-track"><span class="bar-fill" style="width:96.75%"></span></span><span class="bar-n">387</span></div><div class="bar-row"><span class="bar-label">Passed all 10 gates, scored</span><span class="bar-track"><span class="bar-fill" style="width:3.25%"></span></span><span class="bar-n">13</span></div><div class="bar-row"><span class="bar-label">Below threshold 65 — abstain</span><span class="bar-track"><span class="bar-fill" style="width:3%"></span></span><span class="bar-n">12</span></div><div class="bar-row"><span class="bar-label">Alert issued (≥65)</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-n">1</span></div></div><p>The agent is designed to abstain: a pool must pass every hard gate <em>and</em> clear the fixed score threshold before any alert exists. Rejection is the normal output, and every rejection is recorded.</p>
 <table><tbody>
-<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">344</td></tr>
-<tr><td>Failed at least one of the 10 gates</td><td class="n">331</td></tr>
+<tr><td>Unique pools fully evaluated (all 10 gates)</td><td class="n">400</td></tr>
+<tr><td>Failed at least one of the 10 gates</td><td class="n">387</td></tr>
 <tr><td>Passed all 10 gates and were scored</td><td class="n">13</td></tr>
 <tr><td>Scored ≥ 65 — alert issued</td><td class="n">1</td></tr>
 <tr><td>Scored below 65 — rejected on score</td><td class="n">12</td></tr>
-<tr><td>Total rejected unique pools (gate failures + below-threshold survivors)</td><td class="n">343</td></tr>
+<tr><td>Total rejected unique pools (gate failures + below-threshold survivors)</td><td class="n">399</td></tr>
 </tbody></table>
 
 <p class="callout">Cohort note: the 3–5 Dec measurement window (1,462 pools seen,
@@ -102,14 +102,15 @@ cumulative live ledger above, and the two funnels must not be summed.</p>
 <table><caption>Measurement-window pre-gate rejects by gate (a pool failing two pre-gates counts under both)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G5</td><td class="n">1,388</td><td class="n">96.1%</td></tr>
 <tr><td>G8</td><td class="n">1,290</td><td class="n">89.3%</td></tr>
 <tr><td>G9</td><td class="n">560</td><td class="n">38.8%</td></tr></tbody></table>
-<table><caption>Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G2</td><td class="n">2</td><td class="n">0.6%</td></tr>
-<tr><td>G4</td><td class="n">130</td><td class="n">37.8%</td></tr>
-<tr><td>G5</td><td class="n">5</td><td class="n">1.5%</td></tr>
-<tr><td>G6</td><td class="n">289</td><td class="n">84.0%</td></tr>
-<tr><td>G7</td><td class="n">299</td><td class="n">86.9%</td></tr>
-<tr><td>G8</td><td class="n">2</td><td class="n">0.6%</td></tr>
-<tr><td>G9</td><td class="n">2</td><td class="n">0.6%</td></tr>
-<tr><td>G10</td><td class="n">4</td><td class="n">1.2%</td></tr></tbody></table>
+<table><caption>Live-ledger full-evaluation failures by gate (a pool counts under each gate it failed)</caption><thead><tr><th>Gate</th><th class="n">Pools</th><th class="n">Share</th></tr></thead><tbody><tr><td>G1</td><td class="n">55</td><td class="n">13.8%</td></tr>
+<tr><td>G2</td><td class="n">2</td><td class="n">0.5%</td></tr>
+<tr><td>G4</td><td class="n">152</td><td class="n">38.0%</td></tr>
+<tr><td>G5</td><td class="n">6</td><td class="n">1.5%</td></tr>
+<tr><td>G6</td><td class="n">341</td><td class="n">85.3%</td></tr>
+<tr><td>G7</td><td class="n">349</td><td class="n">87.3%</td></tr>
+<tr><td>G8</td><td class="n">2</td><td class="n">0.5%</td></tr>
+<tr><td>G9</td><td class="n">2</td><td class="n">0.5%</td></tr>
+<tr><td>G10</td><td class="n">7</td><td class="n">1.8%</td></tr></tbody></table>
 
 <h2>Rejected-pool sample grading</h2>
 <table><tbody>
@@ -118,10 +119,10 @@ cumulative live ledger above, and the two funnels must not be summed.</p>
 <tr><td>MISS</td><td class="n">1</td></tr>
 <tr><td>FLAT</td><td class="n">0</td></tr>
 <tr><td>Hit rate</td><td>withheld until 30 alerts are graded (GRADING.md) — 1 graded so far</td></tr>
-<tr><td>Sampled rejects graded at +24h</td><td class="n">62</td></tr>
-<tr><td>Liquidity-collapse rule hits (RUG-CAUGHT) among sampled rejects</td><td class="n">42</td></tr>
-<tr><td>FLAT among sampled rejects</td><td class="n">20</td></tr>
-<tr><td>Liquidity-collapse rule-hit share (not accuracy)</td><td>67.7% over 62 graded sampled rejects</td></tr>
+<tr><td>Sampled rejects graded at +24h</td><td class="n">74</td></tr>
+<tr><td>Liquidity-collapse rule hits (RUG-CAUGHT) among sampled rejects</td><td class="n">51</td></tr>
+<tr><td>FLAT among sampled rejects</td><td class="n">23</td></tr>
+<tr><td>Liquidity-collapse rule-hit share (not accuracy)</td><td>68.9% over 74 graded sampled rejects</td></tr>
 </tbody></table>
 <p>What that rate means, exactly: rejected pools enter the re-check sample by a deterministic
 20% stable-hash rule (sha256 of the evaluation id — fixed before outcomes are known, so the
@@ -160,7 +161,63 @@ ledger follows below, so any other case can be inspected the same way.</p>
 <p>Every evaluation the live ledger holds, newest first (at most 100 shown). Re-checks and grades are
 appended as new lines in the same ledger. The ledger is append-only by construction in code (records are only ever appended, never rewritten by the program); it is not cryptographically immutable, which is why verdicts are also posted to the public channel as they happen.</p>
 <table><thead><tr><th>Evaluated at (UTC)</th><th>Pool</th><th>Verdict</th><th>Re-checks / grade</th><th>Pool address</th></tr></thead>
-<tbody><tr><td>2026-12-13T08:47:13.099Z</td><td>PEAK / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">DhXSPCDCGN9gztd5ALNuVDddmyukchp3KW73gCjEFjtV</td></tr>
+<tbody><tr><td>2026-12-14T04:32:11.081Z</td><td>BROK / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">9Wy8T9Fgb4uLvqrgV31ujcc9BRLNQxehnKytvBPrbWXv</td></tr>
+<tr><td>2026-12-14T04:16:53.049Z</td><td>XMAS PEPE / SOL</td><td>REJECTED · failed G1, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-15T04:16:53.049Z)</td><td class="addr">Dg2ig1viPh44QAb9fWCTpEvt6vyjtbeJBmzuvt1f4UVR</td></tr>
+<tr><td>2026-12-14T04:16:51.220Z</td><td>THINGY-BOB / SOL</td><td>REJECTED · failed G1, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-15T04:16:51.220Z)</td><td class="addr">6QAvFW6Vndv3pDRwaHqkBzYT8RDyiNsnFhnvFegxZPfY</td></tr>
+<tr><td>2026-12-14T03:46:20.520Z</td><td>xQc / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">EAXkWQ4roFb1XmrA16gqs3wRHAr2pxH6dTkTwjsusirp</td></tr>
+<tr><td>2026-12-14T03:31:05.007Z</td><td>XACE / SOL</td><td>REJECTED · failed G1</td><td>no re-checks scheduled</td><td class="addr">5PJJmMw5zvg6uigySYAQb3ozwPTKkxVWMfcttBhf1HQV</td></tr>
+<tr><td>2026-12-14T03:15:48.408Z</td><td>vVAULT / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">7UPnUKmBUa8VVSHUcZJzgdiwnUQES2WTZvz1Cq91FgBp</td></tr>
+<tr><td>2026-12-14T03:15:22.940Z</td><td>迈阿密G20 / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">8NtzDCtmd2fcNNWfrnAo7jS2Kk8DVp2JCF14LkzkcbU6</td></tr>
+<tr><td>2026-12-14T02:46:50.222Z</td><td>XPAY / USDC</td><td>REJECTED · failed G1, G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-15T02:46:50.222Z)</td><td class="addr">3QCjodm6tTzxb4LsYXdssKCnsa3Lrv81nsEch2xuYCuL</td></tr>
+<tr><td>2026-12-14T02:16:16.240Z</td><td>汤圆 / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">HzVZH9gXzK7ftwfS1NBgokNrwZMWDgACot6sWnozuK7R</td></tr>
+<tr><td>2026-12-13T23:17:03.884Z</td><td>VirusBall / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">3M8GfPVFLhgtMuNG7Nr8oNdQcdbd4UuLmRNuBUscHiDm</td></tr>
+<tr><td>2026-12-13T23:01:43.941Z</td><td>BALLS / WBTC</td><td>REJECTED · failed G1, G6, G10</td><td>no re-checks scheduled</td><td class="addr">6PPC85ZXGPgZPrCArcDjMi269YZZufsihdabVQkLaLfN</td></tr>
+<tr><td>2026-12-13T22:46:14.322Z</td><td>Discipline / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">7Tz6WRaPARDcys5zxWBEp8g8kit8mvyqCrfbn6u2wmPx</td></tr>
+<tr><td>2026-12-13T22:46:11.920Z</td><td>ONLY / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4MbGotfYdsjFdCMeWsus2FA5vfMbduMS2H3DFNDkxKv4</td></tr>
+<tr><td>2026-12-13T22:15:40.110Z</td><td>异鼠 / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">jqekceMVBaR6AFBUf1wvJpccqKoHdVSba46ucv4rhtN</td></tr>
+<tr><td>2026-12-13T22:15:13.361Z</td><td>ROBIN / HOODx</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">9ffaE6iFPypa4wdri6qUhbQha5zBG5efF4YWuQ2KcP66</td></tr>
+<tr><td>2026-12-13T21:50:11.918Z</td><td>Discipline / SOL</td><td>REJECTED · failed G1, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T21:50:11.918Z)</td><td class="addr">AKDWfre5YPsidhFUXsWq5wwap5DNfucXLzP7guWxBNut</td></tr>
+<tr><td>2026-12-13T21:34:54.334Z</td><td>BROK / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">7KZTAJAw43kn2X3bCatjNRUza6SSqXXV8hb7h53bsEyB</td></tr>
+<tr><td>2026-12-13T20:48:56.401Z</td><td>BROK / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">EHrhD8wvWzd24qQryW47CXH4pHKJzw4KWKEXgM4fDfEv</td></tr>
+<tr><td>2026-12-13T20:33:39.262Z</td><td>SI / SOL</td><td>REJECTED · failed G1, G6 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T20:33:39.262Z)</td><td class="addr">73wi19PE6EunASjjo3TbsLqNAXuNmJ3g9DUaHx4tpXE6</td></tr>
+<tr><td>2026-12-13T20:33:37.690Z</td><td>CYBERCAT / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4K9GgHg6G1wq9nXp21NhpWnWm8tgB1DumrLmA6zeq3zq</td></tr>
+<tr><td>2026-12-13T19:47:56.662Z</td><td>Starknet / SOL</td><td>REJECTED · failed G1, G6, G7, G10</td><td>no re-checks scheduled</td><td class="addr">4pQNv4Ud1aRKdHBZd1FktFyoLvNCJ8Srprrir4LWFW1b</td></tr>
+<tr><td>2026-12-13T19:32:34.313Z</td><td>LUCKY / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">3TZyq8qD6mPqrySbvq1gt11atJYZZxFRJp4KpsoPeYRG</td></tr>
+<tr><td>2026-12-13T19:32:32.894Z</td><td>MIND / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">F7joY6YrFmk9qp1YEtZNQu5wdnhQCCeme4meCrxTA5vH</td></tr>
+<tr><td>2026-12-13T19:17:14.798Z</td><td>Open AI / SOL</td><td>REJECTED · failed G1, G4, G6, G7, G10</td><td>no re-checks scheduled</td><td class="addr">3a3Yfwtof1fRLUdmz1kJEwPgZrLkXtDjzyUXsrkwquqY</td></tr>
+<tr><td>2026-12-13T19:01:48.890Z</td><td>Democat / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">J2JBRjGGtnA67KrrqgJeCUU35fNSLcmKJMdKKMdiaVpZ</td></tr>
+<tr><td>2026-12-13T18:15:57.870Z</td><td>SERBS / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">9bS4UVyWYaDU8gw3EeVWtvdTXk82suHFqjB8a4K8AbGo</td></tr>
+<tr><td>2026-12-13T18:15:30.014Z</td><td>Daxter / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">5dK4Bq4ekg4TmffLRWxwWEachtAtNK2DySzwTqWsSgYF</td></tr>
+<tr><td>2026-12-13T17:33:07.533Z</td><td>きなこ / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">H4fogZaVZfMri1HG6rSEFKHBQhTf1ndMCQ6PAPTCxtcW</td></tr>
+<tr><td>2026-12-13T17:17:48.500Z</td><td>Democat / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">FHviYiYoQfc7bkSY1gNyeqik8zTzNYRZxYEBc6z37KJ2</td></tr>
+<tr><td>2026-12-13T17:17:45.061Z</td><td>G20Miami / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">9ohny2HnSR6qWWk61mwt6yrzR5XJEy5cWhZnnX3s9L7t</td></tr>
+<tr><td>2026-12-13T16:31:48.413Z</td><td>Linda / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">87gm81GnTvo6SLA86pb5HKje9Si33SdV3YC5rGdSiz55</td></tr>
+<tr><td>2026-12-13T16:31:37.670Z</td><td>SINGE / SOL</td><td>REJECTED · failed G1, G5, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T16:31:37.670Z)</td><td class="addr">JCLKPcbpnDK4T4DV7GWPqmcbhukt2ZEGB7SnQPNoXxQ5</td></tr>
+<tr><td>2026-12-13T16:31:28.184Z</td><td>LaMisery / SOL</td><td>REJECTED · failed G1, G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T16:31:28.184Z)</td><td class="addr">9sZKE1HT3YRXMQzC9mKEUY515auA3fMiabuhsHVNQDBX</td></tr>
+<tr><td>2026-12-13T16:31:17.198Z</td><td>ETDONUT / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">AzFVhC6DtbgdSp6aRkeDgVwphNVz2iv8FMLFySjuSLno</td></tr>
+<tr><td>2026-12-13T15:31:13.162Z</td><td>NEX Ai / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">EVtiukbbeTCdSxeYSr6BBocsFvykmKTmU1i7P4FEtvy</td></tr>
+<tr><td>2026-12-13T15:31:11.229Z</td><td>FALCON / SOL</td><td>REJECTED · failed G1 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T15:31:11.229Z)</td><td class="addr">H7PG45EMySyNeG1YNy2MMXjxHLsx92r31RstZfgJu4d6</td></tr>
+<tr><td>2026-12-13T15:00:40.547Z</td><td>NBR / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">AH76VKGUBTLzqU12JU3diPxqc26cvRAWCYj253yhing1</td></tr>
+<tr><td>2026-12-13T15:00:38.721Z</td><td>CYBERCAT / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">BhZqqAwN92G3PfvMyF3R7wBZ82oe9DRRYmAkxq3vUCYA</td></tr>
+<tr><td>2026-12-13T14:45:18.725Z</td><td>领头羊 / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">8VsCTDFnbpn2eB3a5CfxyzkKsVXnkK7z87CpPcJLPuk</td></tr>
+<tr><td>2026-12-13T14:18:24.664Z</td><td>SLOPMAS / SOL</td><td>REJECTED · failed G1, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T14:18:24.664Z)</td><td class="addr">G3p6E3KCP8ruwqpMLmAKosTLSiomFPQEdFaNzXWs9HDs</td></tr>
+<tr><td>2026-12-13T14:18:21.557Z</td><td>MUHEHEHE / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">2F2HLEniEm3tnm4qdCRaTe5DbE3RdHVnbY9vwM4hahVg</td></tr>
+<tr><td>2026-12-13T13:47:43.892Z</td><td>LPPE / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">5PybVgXeUxB5dM3ZbW5RhaiKotp8oF9rCjbmb5g2Wwne</td></tr>
+<tr><td>2026-12-13T13:17:10.435Z</td><td>TENEO / SOL</td><td>REJECTED · failed G1, G4, G6 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T13:17:10.435Z)</td><td class="addr">FBAUhhoYtXrHvq2RrDhky234JM8Js3m3tn4ajGaWkyNE</td></tr>
+<tr><td>2026-12-13T12:46:39.546Z</td><td>Democat / SOL</td><td>REJECTED · failed G1, G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T12:46:39.546Z)</td><td class="addr">A4d2UHtHRjMEpBmQmom5nBoRAWrJUFbL3fFcE4jeDWCE</td></tr>
+<tr><td>2026-12-13T12:46:37.805Z</td><td>ADAM / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">J1hyC7bGjVAqp9NBiMLTykQce5ei5uZ9R4gMeezLrmF1</td></tr>
+<tr><td>2026-12-13T12:31:19.065Z</td><td>Brain / SOL</td><td>REJECTED · failed G1, G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">BzUKB9EkaG5DhPm62nG2RgNMQFAB1rNoZqZ5sp6jpkv5</td></tr>
+<tr><td>2026-12-13T12:31:17.540Z</td><td>ヒヨリ / SOL</td><td>REJECTED · failed G1, G4, G6</td><td>no re-checks scheduled</td><td class="addr">B2jqwTrKFRwp2bQBBaWiN5pwtqZMDrcCFiqEoUxBBaPe</td></tr>
+<tr><td>2026-12-13T12:16:00.417Z</td><td>NBR / SOL</td><td>REJECTED · failed G1, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T12:16:00.417Z)</td><td class="addr">DzpSRAmSHmTDMygbtuQm5uVfWe9dYwg6AEvz3hZLYZih</td></tr>
+<tr><td>2026-12-13T12:15:58.601Z</td><td>ZK256 / SOL</td><td>REJECTED · failed G1, G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T12:15:58.601Z)</td><td class="addr">BCViEFVMFDWqmbLkRrgiE4YX29vvVZCBkxV6zYLcqGEe</td></tr>
+<tr><td>2026-12-13T12:00:41.861Z</td><td>christmas / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">nK3GeeGYLpD5Wm8GVPASE91ze3fT3Ci8hsyGgmRTHpo</td></tr>
+<tr><td>2026-12-13T11:02:06.033Z</td><td>CTO / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">Dgip15hV5AGjP3bNU4ki2axfL7ZBDhNuN5G18uNexaQg</td></tr>
+<tr><td>2026-12-13T10:01:06.049Z</td><td>QH / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">HXN7STusJGd7B2gu15cvekUHqFPFo3KGT8ctyAjkiAis</td></tr>
+<tr><td>2026-12-13T10:01:04.273Z</td><td>Uni / SOL</td><td>REJECTED · failed G1, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T10:01:04.273Z)</td><td class="addr">CDAxyRawZhhuMwk2PntxLrJ3VR939TVjjdDMHt4g2TTr</td></tr>
+<tr><td>2026-12-13T09:45:46.914Z</td><td>DragonBall / SOL</td><td>REJECTED · failed G1, G4, G7</td><td>no re-checks scheduled</td><td class="addr">6f87Yduk6X9MsuTLTEmoHKDikFW9B5Xbxa88Xde59RPX</td></tr>
+<tr><td>2026-12-13T09:45:23.635Z</td><td>GTA6 / SOL</td><td>REJECTED · failed G1, G6, G7</td><td>no re-checks scheduled</td><td class="addr">6JTgBwX32874CzEBuw782CnWDA7KmeYXM39MJw1ndy6E</td></tr>
+<tr><td>2026-12-13T09:17:46.921Z</td><td>PEAK / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">ox9sKKc3zRbfR1iAAmPYkuWU3eCMFPSJD5GNwzk2Zx3</td></tr>
+<tr><td>2026-12-13T08:47:13.099Z</td><td>PEAK / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">DhXSPCDCGN9gztd5ALNuVDddmyukchp3KW73gCjEFjtV</td></tr>
 <tr><td>2026-12-13T08:47:11.272Z</td><td>Moe / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">95rg8q7m8GgRAgSjJQq25SJdT1bqo36n2ESRFPb1xT6x</td></tr>
 <tr><td>2026-12-13T08:31:53.206Z</td><td>Democat / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4qGpWjTBsBN5hQXioTGEyHYWjw9amX4MQbQFrE6fMd57</td></tr>
 <tr><td>2026-12-13T08:16:37.283Z</td><td>ZETA / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9s5gqnRxMsUL3U9bVAn9wwTMWpHjtumRMCjcuh5A6CQ</td></tr>
@@ -180,7 +237,7 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-13T02:48:05.719Z</td><td>BEPE / SOL</td><td>REJECTED · failed G4</td><td>no re-checks scheduled</td><td class="addr">AicRYAKeHjwCWUW2ihrSZkpafqoQ83AhBGLwXzw7NzYY</td></tr>
 <tr><td>2026-12-13T02:48:03.910Z</td><td>Floor / SOL</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">7RwBhg5GTZGuuEksnyBykxbLWnrgj76f7gSSedrTkCFn</td></tr>
 <tr><td>2026-12-13T02:32:47.811Z</td><td>FLOOR / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">4HfCaaoKrptNNB8Rv8NPeWTBdaQQ6XjDkuqbTfBEaLur</td></tr>
-<tr><td>2026-12-13T02:18:00.304Z</td><td>Greencat / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-14T02:18:00.304Z)</td><td class="addr">HKqBfXWo9tMu4mQpHUPjWinoghsLboEtCoFdaUjN48pn</td></tr>
+<tr><td>2026-12-13T02:18:00.304Z</td><td>Greencat / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">HKqBfXWo9tMu4mQpHUPjWinoghsLboEtCoFdaUjN48pn</td></tr>
 <tr><td>2026-12-13T02:17:30.950Z</td><td>Barking / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">2CbZ6ikN56uMSqCWHaGbWnYDPgY2iqpm52pGfGUrdim3</td></tr>
 <tr><td>2026-12-13T02:17:25.584Z</td><td>Greencat / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HKqBfXWo9tMu4mQpHUPjWinoghsLboEtCoFdaUjN48pn</td></tr>
 <tr><td>2026-12-13T01:46:45.827Z</td><td>OpenAI / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">6Jn3jUYwcc5uBGtwjG4CJGF4CpxAjAbgYEbegUzEqETs</td></tr>
@@ -189,7 +246,7 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-13T00:48:11.895Z</td><td>G20Miami / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">J7unK4LVwm5TUaXtFmXrXM32yRHQfJJG2mjBZYGDkpqK</td></tr>
 <tr><td>2026-12-13T00:32:49.064Z</td><td>BEAT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">D4SWacn5jFQNAXGkLefb6K9Xoam178m3a31pZLmj6aNt</td></tr>
 <tr><td>2026-12-13T00:32:47.511Z</td><td>梁杰财 / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">7S4nuHqb8hXkZrVxLu8iwRVcw4F9ownKBbzPeEy1wLYa</td></tr>
-<tr><td>2026-12-12T23:31:28.341Z</td><td>BLASTER / SOL</td><td>REJECTED · failed G4, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T23:31:28.341Z)</td><td class="addr">J8fJeGb9ZQtCpEBm2n7yjYWh7uFGZyhhbCkjzL7Ug63H</td></tr>
+<tr><td>2026-12-12T23:31:28.341Z</td><td>BLASTER / SOL</td><td>REJECTED · failed G4, G7 · sampled for rug re-check</td><td>+24h: FLAT</td><td class="addr">J8fJeGb9ZQtCpEBm2n7yjYWh7uFGZyhhbCkjzL7Ug63H</td></tr>
 <tr><td>2026-12-12T23:01:37.594Z</td><td>梁杰财 / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">8M8hLjyvUcLwD29hQxy8umSRp7VnC6ncqj6naLz4X54p</td></tr>
 <tr><td>2026-12-12T23:01:36.011Z</td><td>CALYPSO / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">BbpyyGibG13rdjskyUULzVCBEJyBUG6BJkeA263DG6wG</td></tr>
 <tr><td>2026-12-12T22:46:19.601Z</td><td>BSP / SOL</td><td>REJECTED · failed G6</td><td>no re-checks scheduled</td><td class="addr">6zV9LGpjsKTF5Zxpoa2ZkEBnSqRGhGfSMF8aHPVvEqrh</td></tr>
@@ -198,68 +255,12 @@ appended as new lines in the same ledger. The ledger is append-only by construct
 <tr><td>2026-12-12T22:30:51.903Z</td><td>ATTENTION / PUMP</td><td>REJECTED · failed G4, G5, G7</td><td>no re-checks scheduled</td><td class="addr">9csnwhedpcUpRd4RoZwFC1nXct4dY2co7TWHGQ7Urqxm</td></tr>
 <tr><td>2026-12-12T21:42:57.862Z</td><td>CALYPSO / SOL</td><td>REJECTED · failed G6</td><td>no re-checks scheduled</td><td class="addr">25Ehb43mAdkxm7Win9mTRFVupiWKD9oAHEtR4RTPn1Du</td></tr>
 <tr><td>2026-12-12T21:42:55.736Z</td><td>BINARY / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">82ETD6LeuMRiLooUkWSNdDEgaANH5m9SQoxFfea23QAa</td></tr>
-<tr><td>2026-12-12T21:27:39.262Z</td><td>ASTRADROP / USDC</td><td>REJECTED · failed G4, G6 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T21:27:39.262Z)</td><td class="addr">Bbe2xzQnbifoLp9KvZQpsr6ukpempMcX952qA7xDTiDZ</td></tr>
+<tr><td>2026-12-12T21:27:39.262Z</td><td>ASTRADROP / USDC</td><td>REJECTED · failed G4, G6 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">Bbe2xzQnbifoLp9KvZQpsr6ukpempMcX952qA7xDTiDZ</td></tr>
 <tr><td>2026-12-12T21:27:37.725Z</td><td>GAS / SOL</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">CsTn58M46DZUBofUBwspqkjCQLGvyZSyXdbhxHZcAm5o</td></tr>
 <tr><td>2026-12-12T21:27:35.946Z</td><td>CATE / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">CHNDcxaPf3dQq5qJhBPL6NmrzMbiUBbtRFHXhEqG9tPA</td></tr>
 <tr><td>2026-12-12T21:27:34.293Z</td><td>GAS / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">AAPfgvtuiaVsEaRdBQeFrgfvD6vbxHJEc6cTGYVdzv7x</td></tr>
 <tr><td>2026-12-12T21:12:16.803Z</td><td>PULSE / SOL</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">FW8Wv2ZgF3kvuy4Xz77RgmiyQj1gzQrjw1ZrVMXb98Av</td></tr>
-<tr><td>2026-12-12T21:12:15.211Z</td><td>G20GOLF / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T21:12:15.211Z)</td><td class="addr">6NQguGw6ym6S3bfVKg2iggzHJJSWjtDQgp8wdsMJSBHA</td></tr>
-<tr><td>2026-12-12T20:56:58.669Z</td><td>Avengers / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T20:56:58.669Z)</td><td class="addr">Dk6ht5WNPyJtUoFLGvPvFcv2eBtXyXyQdB2zcuHxsuZw</td></tr>
-<tr><td>2026-12-12T20:56:56.701Z</td><td>FRONTIER / TOKEN</td><td>REJECTED · failed G2, G7</td><td>no re-checks scheduled</td><td class="addr">J5e1bMdxsqGtPHxAoADUbnqiMzy932ruZmt4Lt6dErJt</td></tr>
-<tr><td>2026-12-12T20:41:38.832Z</td><td>FAUCAT / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">7eoEQUeG5QBATrZJFpp5Y7kQgRw7SxVE61ADhk2kMzzu</td></tr>
-<tr><td>2026-12-12T20:41:37.164Z</td><td>JARVIS / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">CTUoWwPkwaakeuosGE9UKp7mGvMyaJRZdfxFNbTSk4aM</td></tr>
-<tr><td>2026-12-12T19:32:26.964Z</td><td>PQS / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T19:32:26.964Z)</td><td class="addr">EjWdN4yCaZgSrkKhsxemRabzWo6U5b2WZT1Ve6EHgzVR</td></tr>
-<tr><td>2026-12-12T18:48:08.651Z</td><td>Avengers5 / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">7noDT879T8NWgVcbGaiQB6vVcX61wTBABHY6jfnm1jY6</td></tr>
-<tr><td>2026-12-12T18:48:06.742Z</td><td>Krillion / SOL</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">2rMnUMMGYj6FH8mSgMYsN4v59mWNaponiFB6ePQfhRFU</td></tr>
-<tr><td>2026-12-12T18:48:05.318Z</td><td>RAGEPROMPT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">H62vqTkqV92gx2oKbQS6TzWh69jT6cm4RS9tL48vNy3X</td></tr>
-<tr><td>2026-12-12T18:32:49.062Z</td><td>BEAT / SOL</td><td>REJECTED · failed G6</td><td>no re-checks scheduled</td><td class="addr">5cKPibDy9WsTaewfTMyPbA3GsLzvPsonzGMLvmsZvJER</td></tr>
-<tr><td>2026-12-12T18:17:32.565Z</td><td>BEAT / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">DXQo5Fn799Y9CEKr53Hzwg2vX1yGHFf97kPjoqhdCexC</td></tr>
-<tr><td>2026-12-12T17:17:41.053Z</td><td>BEAT / SOL</td><td>REJECTED · failed G6 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T17:17:41.053Z)</td><td class="addr">CzGv6HNHbEzhEV4KeGp2vZX3aPBW6FqXe7uNUkQBDDoT</td></tr>
-<tr><td>2026-12-12T17:02:25.593Z</td><td>UNCLEMILO / SOL</td><td>REJECTED · failed G4</td><td>no re-checks scheduled</td><td class="addr">89zSMF6k8jjTw1HVqpdQ38SSDzFwTgQRuD7kJh9PkR4w</td></tr>
-<tr><td>2026-12-12T17:02:23.841Z</td><td>FAUCAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T17:02:23.841Z)</td><td class="addr">tq7CDZLufk1jyyTDrjxSW6qBJTvJm5qveHVYcfnVJmq</td></tr>
-<tr><td>2026-12-12T16:16:22.327Z</td><td>カイマン / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">2FHEBcRbuYpZquhjcfwTWcUKKarDqFEtFj6RvoJ4wpVL</td></tr>
-<tr><td>2026-12-12T16:15:45.038Z</td><td>Robloxrot / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T16:15:45.038Z)</td><td class="addr">7NTpQVjsd9pD9fxQsiotWK58pZ7NpNJUCpCUrYbzbqQt</td></tr>
-<tr><td>2026-12-12T15:01:54.873Z</td><td>モエ / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">9p3VSHvSVY4ZiG6q4SmWEPRW9x8PX2dg2iagvbfYzLBd</td></tr>
-<tr><td>2026-12-12T14:31:19.284Z</td><td>モエ / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HMHXSxFAVqBX85L3aRhP73ix5yH7p7nbauCseiTzUpE1</td></tr>
-<tr><td>2026-12-12T14:15:34.841Z</td><td>Democat / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">2d7BDMJam3fTwXuHHMbDLjkeRxc9eLmikTxWVJLzH27V</td></tr>
-<tr><td>2026-12-12T14:03:15.674Z</td><td>USOI / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">BPUXEyM5mtGUYSMTSBEVYtEK5a4hhxdHkck2L8S8dJvb</td></tr>
-<tr><td>2026-12-12T13:17:32.953Z</td><td>QBTC / SOL</td><td>REJECTED · failed G6</td><td>no re-checks scheduled</td><td class="addr">A7n5jzjCT1EZZu32vbd2y2weBUnT591JrEDwxnJ9BM8M</td></tr>
-<tr><td>2026-12-12T13:17:30.974Z</td><td>HASHCASH / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T13:17:30.974Z)</td><td class="addr">4vMHThxbw6QzGFQZWUjJgrxBsG4HboUU5cbhqvEenJuC</td></tr>
-<tr><td>2026-12-12T13:02:10.495Z</td><td>Omni / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">FXoY1kBNYa6wESM3u4nC1FrV5Fa7ujBrvSkPg4ZACvS3</td></tr>
-<tr><td>2026-12-12T12:46:54.819Z</td><td>PARTNER / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">6G7nPnN9JbvwHi9E7uJraMXueUDhQD3mA4b2SkEKfUx2</td></tr>
-<tr><td>2026-12-12T12:31:39.433Z</td><td>SantaCat / SOL</td><td>REJECTED · failed G4, G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T12:31:39.433Z)</td><td class="addr">A93Pug7bd3pVzag56bkBuEBrqahQb9Zh6d5k7KouchGb</td></tr>
-<tr><td>2026-12-12T12:31:37.847Z</td><td>DOOMSDAY / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">G9hKiG4bCmgCQWwnLbdsUYKJU7BvbP3qtfRPMezd62ie</td></tr>
-<tr><td>2026-12-12T11:24:57.699Z</td><td>Wow / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: pending (due 2026-12-13T11:24:57.699Z)</td><td class="addr">4kmBf5qC2gK4agDDdBtpcjskYHJE8N3UCrNXzPPpzUog</td></tr>
-<tr><td>2026-12-12T11:09:39.270Z</td><td>MERKLE / SOL</td><td>REJECTED · failed G4, G6</td><td>no re-checks scheduled</td><td class="addr">ENiX8mmkmab9ge2xnCw5wswmgTJ6M4YNN1San5vBDEyo</td></tr>
-<tr><td>2026-12-12T10:54:22.720Z</td><td>QRL / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">3rPkVBDgPBceVQYbQRCF4gsizDCi3mHjd6NBfBrvzTqp</td></tr>
-<tr><td>2026-12-12T08:31:58.940Z</td><td>CATOSHI / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">CzZBRpLVKuLPGXx6pQkZN5qLCmrBicCt7PZbaFyqai8G</td></tr>
-<tr><td>2026-12-12T08:31:57.078Z</td><td>hacked / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">FTwLA95AkQ4yDDzN4XeG9gdEn69CrBjdURfvSzxLHuAp</td></tr>
-<tr><td>2026-12-12T07:52:18.941Z</td><td>BEAT / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">FwdC5b1NQ6LdRg9ZPwMtkAr2xNWTbGbo58WNGox42q7D</td></tr>
-<tr><td>2026-12-12T07:36:57.218Z</td><td>UOF / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">3eX85nqxSdv4jDH2gU5vdtW8zvZNmD2DVt95fwSjBLHb</td></tr>
-<tr><td>2026-12-12T07:36:18.342Z</td><td>XMAS PEPE / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">26sBiUQosXhHhk9HWDHiLZcVuw5JN6gpPAZNazdtGyZp</td></tr>
-<tr><td>2026-12-12T07:19:42.397Z</td><td>QOGE / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">3Zi1AMiUPzUdFge2ncoDdd2peVcM86rGZhVPGjimtYbx</td></tr>
-<tr><td>2026-12-12T07:19:40.519Z</td><td>QOGE / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">31vNW5aHHeN1F7EGEATGPuWcv4xhPMAijhqDE7S2itHj</td></tr>
-<tr><td>2026-12-12T07:19:38.983Z</td><td>VOLUME / SOL</td><td>REJECTED · failed G7</td><td>no re-checks scheduled</td><td class="addr">AQEPg46L3kufmdioEJZDxfK685LHytf9MTnJzq5y9Ea3</td></tr>
-<tr><td>2026-12-12T07:19:37.344Z</td><td>HARDHAT / USDC</td><td>REJECTED · failed G4, G6 · sampled for rug re-check</td><td>+24h: FLAT</td><td class="addr">DRq6iYncZfsRRpZbqKrDBZLjxZjEPZt5WywYCFUPfJFK</td></tr>
-<tr><td>2026-12-12T07:04:18.734Z</td><td>VAMP🧛 / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">HSBkT6J6MY9f4yhi9aHKiRzQ7Zu1RAj3jvKMPGJuuhNp</td></tr>
-<tr><td>2026-12-12T06:49:00.925Z</td><td>nigger / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">D5ZxeNsNiPVhdSm4kGuzkhtSa7VTbZuGUZpaUF8rujEJ</td></tr>
-<tr><td>2026-12-12T06:48:58.874Z</td><td>BEAT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">7nP1xWCYusBk58aDiveL7eG18qPr4oy6ThuFkQVMRuAu</td></tr>
-<tr><td>2026-12-12T06:33:38.425Z</td><td>BEAT / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">HXUVbk1BsJAWtL476KtVhDtjbC8X9HsQbsZF5y5f4MmY</td></tr>
-<tr><td>2026-12-12T06:18:21.377Z</td><td>NEX Ai / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">8tUwchcn3qqKC7cWm9mPrwWBtN6sYXQQCRHKV6kERUM5</td></tr>
-<tr><td>2026-12-12T06:02:59.976Z</td><td>HEART / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: FLAT</td><td class="addr">6KbVDaBuX3EPfQeMajkPL953LCEk4xiWNdpwzndp2uPY</td></tr>
-<tr><td>2026-12-12T05:47:41.821Z</td><td>NBR / SOL</td><td>REJECTED · failed G4, G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">9vA8ASg8jrE7RfjYg3D5cvmmVGdb6f7tUYwCNMGtxP5H</td></tr>
-<tr><td>2026-12-12T04:48:46.178Z</td><td>MoonPepe / SOL</td><td>REJECTED · failed G4</td><td>no re-checks scheduled</td><td class="addr">GNtJkpiQpofZHKFdMN1RcR5gi1jBCuA3fWQnZr28RBCX</td></tr>
-<tr><td>2026-12-12T04:48:44.593Z</td><td>ASTRA / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">DZgtK771VkAQvULWQME6DdysXNR4FPfRdJ6NbMvT9rN8</td></tr>
-<tr><td>2026-12-12T04:33:28.828Z</td><td>ASTRA / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">Enf51oiW7FVpzxAir3cBtX7E8hLvREaxsZMkkUBgz86U</td></tr>
-<tr><td>2026-12-12T04:18:11.989Z</td><td>bob / SOL</td><td>REJECTED · failed G4 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">QnvaLQu5YVyFzZALMbX9o6fL6ozMCFy35qcNdg6M7mq</td></tr>
-<tr><td>2026-12-12T04:18:10.552Z</td><td>LIFT / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">DH1nwL8JCtmsgJUeDDEzthosbZhG6GBMsTd1kUXAENoH</td></tr>
-<tr><td>2026-12-12T01:48:55.834Z</td><td>BITCOIN / SOL</td><td>REJECTED · failed G7, G10</td><td>no re-checks scheduled</td><td class="addr">GTdL1CtrbxTbMJgAGHTy9XF1zUcPJZPwyPWW9fF2rsQT</td></tr>
-<tr><td>2026-12-12T01:33:37.667Z</td><td>CALYPSO / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">7zxc41GGb7G8gqzyLRtn2rCqQ38xNrJmvaPvqJTdYMzg</td></tr>
-<tr><td>2026-12-12T00:33:47.323Z</td><td>METH / WETH</td><td>REJECTED · failed score below threshold</td><td>no re-checks scheduled</td><td class="addr">AkwBEUv6J13ZL11W7ZQu3PhZT1yTz5z2BcVS2aJ8Z412</td></tr>
-<tr><td>2026-12-12T00:18:31.013Z</td><td>CHIP LOCK / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">2VF43skg8LU9sGbQtPvqq7EUoPDKrSfRDiJ59PYABSxf</td></tr>
-<tr><td>2026-12-12T00:01:40.612Z</td><td>CATE / SOL</td><td>REJECTED · failed G4, G6</td><td>no re-checks scheduled</td><td class="addr">9zRWEzMryLDEzmJqXLJDFrhBDJtVoWGs1T9kQLnSQDGb</td></tr>
-<tr><td>2026-12-12T00:01:38.897Z</td><td>CALYPSO / SOL</td><td>REJECTED · failed G4, G6, G7</td><td>no re-checks scheduled</td><td class="addr">JCLCbqtNTU4D9LcVJurfXoHK6yR8uSiAzMNnPYEo7ant</td></tr>
-<tr><td>2026-12-11T23:46:21.851Z</td><td>OFFSWITCH / SOL</td><td>REJECTED · failed G6, G7</td><td>no re-checks scheduled</td><td class="addr">C1L2bQNyDPHhRefNyfuFA19Q2BCxTYUZX3ADFcMjtaQh</td></tr></tbody></table>
+<tr><td>2026-12-12T21:12:15.211Z</td><td>G20GOLF / SOL</td><td>REJECTED · failed G6, G7 · sampled for rug re-check</td><td>+24h: RUG-CAUGHT</td><td class="addr">6NQguGw6ym6S3bfVKg2iggzHJJSWjtDQgp8wdsMJSBHA</td></tr></tbody></table>
 
 <h2>Methodology</h2>
 <ul>
